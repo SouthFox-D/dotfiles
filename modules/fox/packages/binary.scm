@@ -149,11 +149,32 @@ and others.")
               "1hsz8xrs3pn00rb5z07dcm5xnbwplf6pa8zz5xkp5ag7bcnj0k7n"))))
    (build-system copy-build-system)
    (arguments
-    (list #:install-plan #~'(("Nyxt-x86_64.AppImage" "opt/nyxt-bin/nyxt"))
+    (list #:install-plan
+          #~'(("Nyxt-x86_64.AppImage" "opt/nyxt-bin/nyxt"))
           #:phases
           #~(modify-phases %standard-phases
-                           (delete 'validate-runpath)
-                           (delete 'make-dynamic-linker-cache))))
+               (delete 'validate-runpath)
+               (delete 'make-dynamic-linker-cache)
+               (add-after 'install 'install-desktop-file
+                 (lambda* (#:key outputs #:allow-other-keys)
+                   (let* ((out (assoc-ref outputs "out"))
+                          (apps (string-append out "/share/applications"))
+                          (desktop-file (string-append apps "/nyxt.desktop")))
+                     (mkdir-p apps)
+                     (with-output-to-file desktop-file
+                       (lambda ()
+                         (display
+                          (string-join
+                           (list "[Desktop Entry]"
+                                 "Name=Nyxt"
+                                 "Comment=Be Productive"
+                                 (string-append "Exec=" out "/opt/nyxt-bin/nyxt %u")
+                                 "Terminal=false"
+                                 "Type=Application"
+                                 "Icon=nyxt"
+                                 "Categories=GTK;Network;WebBrowser;"
+                                 "MimeType=text/html;text/xml;")
+                           "\n"))))))))))
    (supported-systems '("x86_64-linux"))
    (home-page "https://nyxt-browser.com/")
    (synopsis "Extensible web-browser in Common Lisp")
