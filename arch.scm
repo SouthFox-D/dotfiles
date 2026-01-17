@@ -177,7 +177,7 @@
            fox-template-deploy-service-type
            (list (fox-template-configuration
                   (template `(,(local-file "files/infra/rclone.conf")
-                              "/root/.config/rclone/rclone.ini")))))
+                              "/root/.config/rclone/rclone.conf")))))
           (service arch-files-service-type
                    (list
                     `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
