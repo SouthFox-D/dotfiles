@@ -121,7 +121,7 @@ than ever.")
 (define-public deadly-boss-mods
   (package
    (name "DeadlyBossMods")
-   (version "12.0.6")
+   (version "12.0.13")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -129,7 +129,7 @@ than ever.")
                   version "/DBM-Core-" version ".zip"))
             (sha256
              (base32
-              "00br016i6jrav8lxhgp6dq2d4g0y9wzsymwydpzzfa9v7y91fnga"))))
+              "1wfq36frpfcwnkz72s7mr4s0wkv77l9ihzak94b834isdqjdcs9l"))))
    (build-system copy-build-system)
    (arguments
     (list
