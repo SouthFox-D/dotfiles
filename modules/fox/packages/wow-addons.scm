@@ -40,7 +40,7 @@ the game on a controller - without inconvenience.")
 (define-public immersion
   (package
    (name "Immersion")
-   (version "1.4.49")
+   (version "1.4.50")
    (source (origin
             (method git-fetch)
             (uri (git-reference
@@ -48,7 +48,7 @@ the game on a controller - without inconvenience.")
                   (commit version)))
             (sha256
              (base32
-              "14hdvdi98rv1nwnrxlvvlz61hyv7k1pm09bcjav5sxzp5jcf4c0n"))))
+              "1mbzhcfv9qdmq93gs3k5cn6bjl2cbys481d555c1zcnxd829l8s5"))))
    (build-system copy-build-system)
    (arguments
     (list
