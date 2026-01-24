@@ -91,7 +91,7 @@ framework to display customizable graphics on your screen.")
 (define-public cell
   (package
    (name "Cell")
-   (version "r269-release")
+   (version "r274-release")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -99,7 +99,7 @@ framework to display customizable graphics on your screen.")
                   version "/Cell-" version ".zip"))
             (sha256
              (base32
-              "1n8m0nilzd5rd0bwa7xj50zdziw696xfx5j5xmms3kd76xgdf0lh"))))
+              "0faszf94pxh76iwnpsprpr1bmzaiss01cpsk2z7a9v429pabg8sm"))))
    (build-system copy-build-system)
    (arguments
     (list
