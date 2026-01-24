@@ -62,7 +62,7 @@ the game on a controller - without inconvenience.")
 (define-public weakauras
   (package
    (name "WeakAuras")
-   (version "5.20.7")
+   (version "5.21.1")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -70,7 +70,7 @@ the game on a controller - without inconvenience.")
                   version "/WeakAuras-" version ".zip"))
             (sha256
              (base32
-              "0sv1sw6wfimpl8q6g5f501aa8vqq3rd32x1dnz0pclb0gxyr53k5"))))
+              "05fiiafgknzr6w2f8s3hpf1vjibnnr8skd9iqi0rv6cgci76s9h2"))))
    (build-system copy-build-system)
    (arguments
     (list
