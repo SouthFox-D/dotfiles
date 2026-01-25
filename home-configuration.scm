@@ -181,6 +181,18 @@
                                           #$(profile-podman-up)
                                           #:directory (string-append (getenv "HOME") "/anki-sync")))
                                 (stop #~(make-kill-destructor))
+                                (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start fairy-ring")
+                                (provision '(fairy-ring))
+                                (start #~(make-forkexec-constructor
+                                          (list (string-append (getenv "HOME") "/.config/guix/current/bin/guix")
+                                                "shell" "--network" "-C"
+                                                "-m" "manifest.scm"
+                                                "--"
+                                                "guile" "-L" "." "app.scm")
+                                          #:directory (string-append (getenv "HOME") "/fairy-ring")))
+                                (stop #~(make-kill-destructor))
                                 (auto-start? #t))))
               (simple-service 'aria2-config-deploy home-activation-service-type
                               #~(begin

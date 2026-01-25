@@ -293,7 +293,26 @@
                                         "proxy_set_header Host $host;"
                                         "proxy_set_header X-Real-IP $remote_addr;"
                                         "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
-                                        "proxy_set_header X-Forwarded-Proto $scheme;")))))))))
+                                        "proxy_set_header X-Forwarded-Proto $scheme;")))))))
+                          (nginx-server-configuration
+                           (listen '("80"))
+                           (server-name '("woods.southfox.me"))
+                           (root "")
+                           (index '())
+                           (locations
+                            (list
+                             (nginx-location-configuration
+                              (uri "/")
+                              (body `("proxy_pass http://127.0.0.1:8080;"
+                                      "proxy_set_header Host $host;"
+                                      "set_real_ip_from 0.0.0.0/0;"
+                                      "proxy_set_header X-Real-IP $remote_addr;"
+                                      "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
+                                      "proxy_redirect off;"
+                                      "proxy_http_version 1.1;"
+                                      "proxy_set_header   Upgrade         $http_upgrade;"
+                                      "proxy_set_header   Connection      \"upgrade\";"
+                                      "client_max_body_size 10M;"))))))))
          (simple-service 'pi-shepherd-type arch-shepherd-service-type
                          (list
                           (shepherd-service
