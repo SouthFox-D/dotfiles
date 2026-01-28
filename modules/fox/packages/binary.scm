@@ -138,7 +138,7 @@ and others.")
 (define-public nyxt-bin
   (package
    (name "nyxt-bin")
-   (version "4.0.0-pre-release-13")
+   (version "4.0.0")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -146,7 +146,7 @@ and others.")
                   version "/Linux-Nyxt-x86_64.tar.gz"))
             (sha256
              (base32
-              "1hsz8xrs3pn00rb5z07dcm5xnbwplf6pa8zz5xkp5ag7bcnj0k7n"))))
+              "1i296nb9c7h7m3phm1rhz23gfir4wqw7bi48z35hsb1gkcmpmv5z"))))
    (build-system copy-build-system)
    (arguments
     (list #:install-plan
