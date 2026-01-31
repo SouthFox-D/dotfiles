@@ -249,6 +249,14 @@
                                           #:directory (string-append (getenv "HOME") "/es")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start continuwuity")
+                                (provision '(continuwuity))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/continuwuity")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))))
        '())
    )))
