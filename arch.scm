@@ -167,6 +167,11 @@
               '())))
         ((equal? "basefox" (gethostname))
          (list
+          (service
+           arch-account-deploy-service-type
+           (list (arch-account-configuration
+                  (name (getenv "SUDO_USER") )
+                  (shell "zsh"))))
           (simple-service
            'server-timer
            arch-shepherd-service-type
