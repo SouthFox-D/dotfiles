@@ -257,6 +257,14 @@
                                           #:directory (string-append (getenv "HOME") "/continuwuity")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start ntfy")
+                                (provision '(ntfy))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/ntfy")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))))
        '())
    )))
