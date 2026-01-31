@@ -241,6 +241,14 @@
                                           #:directory (string-append (getenv "HOME") "/forgejo")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start es")
+                                (provision '(es))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/es")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))))
        '())
    )))
