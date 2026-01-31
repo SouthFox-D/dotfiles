@@ -229,4 +229,18 @@
                            (stop #~(make-kill-destructor))
                            (auto-start? #f))))))
        '())
+   (if (equal? "basefox" (gethostname))
+       (append
+        (list (simple-service 'base-shepherd home-shepherd-service-type
+                              (list
+                               (shepherd-service
+                                (documentation "Start forgejo")
+                                (provision '(forgejo))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/forgejo")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
+                               ))))
+       '())
    )))
