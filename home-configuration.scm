@@ -265,6 +265,14 @@
                                           #:directory (string-append (getenv "HOME") "/ntfy")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start podman-service")
+                                (provision '(podman-service))
+                                (start #~(make-forkexec-constructor
+                                          '("podman" "system" "service"
+                                            "--time=0" "unix:///run/user/1000/podman.sock")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))))
        '())
    )))
