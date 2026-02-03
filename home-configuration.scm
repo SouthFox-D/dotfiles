@@ -193,7 +193,16 @@
                                                 "guile" "-L" "." "app.scm")
                                           #:directory (string-append (getenv "HOME") "/fairy-ring")))
                                 (stop #~(make-kill-destructor))
-                                (auto-start? #t))))
+                                (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start miniflux")
+                                (provision '(miniflux))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/miniflux")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
+                               ))
               (simple-service 'aria2-config-deploy home-activation-service-type
                               #~(begin
                                   (system* "mkdir" "-p" #$(string-append (getenv "HOME") "/.aria2/"))
