@@ -334,6 +334,22 @@
                                       "proxy_set_header X-Real-IP $remote_addr;"
                                       "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
                                       "proxy_set_header X-Forwarded-Proto $scheme;"))))))
+                          (nginx-server-configuration
+                           (listen '("80"))
+                           (server-name '("readit.southfox.gay"))
+                           (root "")
+                           (index '())
+                           (locations
+                            (list
+                             (nginx-location-configuration
+                              (uri "/")
+                              (body `("proxy_pass http://127.0.0.1:8085;"
+                                      "set_real_ip_from 0.0.0.0/0;"
+                                      "real_ip_header X-Forwarded-For;"
+                                      "proxy_set_header Host $host;"
+                                      "proxy_set_header X-Real-IP $remote_addr;"
+                                      "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
+                                      "proxy_set_header X-Forwarded-Proto $scheme;"))))))
                           ))
          (simple-service 'pi-shepherd-type arch-shepherd-service-type
                          (list

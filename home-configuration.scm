@@ -202,6 +202,14 @@
                                           #:directory (string-append (getenv "HOME") "/miniflux")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start readeck")
+                                (provision '(readeck))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/readeck")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))
               (simple-service 'aria2-config-deploy home-activation-service-type
                               #~(begin
