@@ -290,6 +290,14 @@
                                             "--time=0" "unix:///run/user/1000/podman.sock")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
+                               (shepherd-service
+                                (documentation "Start voidauth")
+                                (provision '(voidauth))
+                                (start #~(make-forkexec-constructor
+                                          #$(profile-podman-up)
+                                          #:directory (string-append (getenv "HOME") "/voidauth")))
+                                (stop #~(make-kill-destructor))
+                                (auto-start? #t))
                                ))))
        '())
    )))
