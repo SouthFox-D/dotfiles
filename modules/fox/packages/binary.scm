@@ -331,3 +331,42 @@ documents, and more—securely across all your devices.")
 Pre-compiled.")
    (properties '((upstream-name . "yay")))
    (license license:gpl3+)))
+
+(define-public maddy-bin
+  (package
+   (name "maddy-bin")
+   (version "0.8.2")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/foxcpp/maddy" "/releases/download/v"
+                  version "/maddy-" version "-x86_64-linux-musl.tar.zst"))
+            (sha256
+             (base32
+              "164krqf8pyy8xp6wq775cy50f52lfkyc5kb9rkrm07vz697naiml"))))
+   (build-system copy-build-system)
+   (arguments
+    (list
+     #:install-plan
+     #~'(("maddy" "bin/")
+         ("systemd/maddy.service" "etc/systemd/system/"))
+     #:phases
+     #~(modify-phases
+        %standard-phases
+        (add-after 'unpack 'patch-exec-path
+                   (lambda* (#:key outputs #:allow-other-keys)
+                     (let ((out (assoc-ref outputs "out")))
+                       (substitute* "systemd/maddy.service"
+                                    (("/usr/local/bin/maddy")
+                                     (string-append out "/bin/maddy")))))))))
+   (supported-systems '("x86_64-linux"))
+   (home-page "https://maddy.email")
+   (synopsis "Composable all-in-one mail server")
+   (description
+    "addy Mail Server implements all functionality required to run a e-mail server.
+It can send messages via SMTP (works as MTA), accept messages via SMTP (works as MX)
+and store messages while providing access to them via IMAP. In addition to that it
+implements auxiliary protocols that are mandatory to keep email reasonably secure
+(DKIM, SPF, DMARC, DANE, MTA-STS).")
+   (properties '((upstream-name . "maddy")))
+   (license license:gpl3)))
