@@ -315,11 +315,11 @@
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
                                (shepherd-service
-                                (documentation "Start hedgedocs")
-                                (provision '(hedgedocs))
+                                (documentation "Start hedgedoc")
+                                (provision '(hedgedoc))
                                 (start #~(make-forkexec-constructor
                                           #$(profile-podman-up)
-                                          #:directory (string-append (getenv "HOME") "/hedgedocs")))
+                                          #:directory (string-append (getenv "HOME") "/hedgedoc")))
                                 (stop #~(make-kill-destructor))
                                 (auto-start? #t))
                                ))))
