@@ -26,6 +26,29 @@
     ,(string-append (getenv "HOME") "/.guix-home/profile/bin/" "podman")
     "compose" "up" "--force-recreate"))
 
+(define (compose-podman-services apps)
+  (let loop ((remaining apps)
+             (files '())
+             (shepherds '()))
+    (if (null? remaining)
+        (list files shepherds)
+        (let* ((app-sym  (car remaining))
+               (app-name (symbol->string app-sym))
+               (app-dir  (string-append (getenv "HOME") "/" app-name))
+               (src-path (string-append "files/infra/" app-name "/docker-compose.yml")))
+          (loop (cdr remaining)
+                (cons `(,(string-append app-name "/docker-compose.yml") ,(local-file src-path))
+                      files)
+                (cons (shepherd-service
+                       (documentation (string-append "Start " app-name))
+                       (provision (list app-sym))
+                       (start #~(make-forkexec-constructor
+                                 #$(profile-podman-up)
+                                 #:directory #$app-dir))
+                       (stop #~(make-kill-destructor))
+                       (auto-start? #t))
+                      shepherds))))))
+
 (define pc-group?
   (and touchable-machine?
        (not deck-machine?)
