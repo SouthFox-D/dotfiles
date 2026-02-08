@@ -92,7 +92,7 @@
                    "podman-compose")
                  '()))))
  (services
-  (let* ((podman-apps (cond (pi-machine? '(anki-sync calibre-web miniflux readeck searxng))
+  (let* ((podman-apps (cond (pi-machine? '(anki-sync calibre-web miniflux readeck searxng vaultwarden))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
@@ -198,14 +198,6 @@
                                                   "--"
                                                   "guile" "-L" "." "app.scm")
                                             #:directory (string-append (getenv "HOME") "/fairy-ring")))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
-                                  (documentation "Start vaultwarden")
-                                  (provision '(vaultwarden))
-                                  (start #~(make-forkexec-constructor
-                                            #$(profile-podman-up)
-                                            #:directory (string-append (getenv "HOME") "/vaultwarden")))
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  ))
