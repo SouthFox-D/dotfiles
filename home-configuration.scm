@@ -114,20 +114,20 @@
                       (".config/hypr/hyprpaper.conf" ,(local-file "files/hyprpaper.conf"))
                       (".config/nyxt/config.lisp" ,(local-file "files/nyxt.lisp"))
                       (".config/kitty/kitty.conf" ,(local-file "files/kitty.conf"))
-
+                      ;; bin
                       (".local/bin/chill-player" ,(local-file "files/bin/chill-player.hy" #:recursive? #t))
                       (".local/bin/update-wallpaper" ,(local-file "files/bin/update-wallpaper.hy" #:recursive? #t))
                       (".local/bin/literature-clock" ,(local-file "files/bin/literature-clock.hy" #:recursive? #t))
-       ;; mail
+                      ;; mail
                       (".config/offlineimap/config" ,(local-file "files/mail/offlineimaprc"))
-       ;; fcitx5
+                      ;; fcitx5
                       (".config/fcitx5/config" ,(local-file "files/fcitx5/config"))
                       (".config/fcitx5/profile" ,(local-file "files/fcitx5/profile"))
                       (".config/fcitx5/conf/keyboard.conf" ,(local-file "files/fcitx5/conf/keyboard.conf"))
                       (".config/fcitx5/conf/notifications.conf" ,(local-file "files/fcitx5/conf/notifications.conf"))
-       ;; anki
+                      ;; anki
                       (".local/share/Anki2/addons21/dummp_tts/__init__.py" ,(local-file "files/anki/dummy_tts.py"))
-       ;; waybar
+                      ;; waybar
                       (".config/waybar/config.jsonc" ,(local-file "files/waybar/config.jsonc"))
                       (".config/waybar/style.css" ,(local-file "files/waybar/style.css"))
                       )
