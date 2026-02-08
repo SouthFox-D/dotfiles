@@ -178,20 +178,6 @@
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  (shepherd-service
-                                  (documentation "Start resilio sync")
-                                  (provision '(rslsync))
-                                  (start #~(make-forkexec-constructor
-                                            (list (string-append (getenv "HOME") "/.config/guix/current/bin/guix")
-                                                  "shell" "--network" "-C"
-                                                  "-L" (string-append (getenv "HOME") "/.config/guix/modules")
-                                                  "resilio-sync-bin"
-                                                  "--"
-                                                  "rslsync" "--nodaemon" "--webui.listen" "127.0.0.1:8089")
-                                            #:directory (string-append (getenv "HOME") "/resilio-sync")
-                                            #:log-file "/dev/null"))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
                                   (documentation "Start webhook")
                                   (provision '(webhook))
                                   (start #~(make-forkexec-constructor
