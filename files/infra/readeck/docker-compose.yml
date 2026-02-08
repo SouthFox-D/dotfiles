@@ -1,0 +1,11 @@
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:latest
+    ports:
+      - "127.0.0.1:8085:8000"
+    volumes:
+      - ./data:/readeck
+    environment:
+      - HTTP_PROXY=http://10.89.0.1:10809
+      - HTTPS_PROXY=http://10.89.0.1:10809
+      - NO_PROXY=localhost,127.0.0.1
