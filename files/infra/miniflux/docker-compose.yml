@@ -1,0 +1,66 @@
+services:
+  miniflux:
+    image: docker.io/miniflux/miniflux:latest
+    ports:
+      - "127.0.0.1:8084:8080"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgres://miniflux@db/miniflux?sslmode=disable
+      - RUN_MIGRATIONS=1
+      - MEDIA_PROXY_MODE=all
+      - BASE_URL=https://rss.southfox.gay
+      - HTTP_PROXY=http://10.89.0.1:10809
+      - HTTPS_PROXY=http://10.89.0.1:10809
+      - NO_PROXY=localhost,127.0.0.1,db,rsshub
+  db:
+    image: docker.io/library/postgres:18
+    environment:
+      - POSTGRES_USER=miniflux
+      - POSTGRES_DB=miniflux
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    volumes:
+      # You may have to adjust the volume path depending on the version of Postgres
+      # Postgres 18 uses /var/lib/postgresql
+      # Postgres 17 and below uses /var/lib/postgresql/data
+      # See https://hub.docker.com/_/postgres#pgdata
+      - ./postgres18:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "miniflux"]
+      interval: 10s
+      start_period: 15s
+  rsshub:
+    image: docker.io/diygod/rsshub:latest
+    container_name: rsshub
+    environment:
+      NODE_ENV: production
+      PORT: 80
+      CACHE_TYPE: memory
+      PROXY_URI: 'http://10.89.0.1:10809'
+      PUPPETEER_WS_ENDPOINT: 'ws://browserless:3000'
+      PUPPETEER_REAL_BROWSER_SERVICE: 'http://real-browser:3000'
+    depends_on:
+      - browserless
+      - real-browser
+  browserless:
+    image: docker.io/browserless/chrome:latest
+    container_name: browserless
+    restart: always
+    ulimits:
+      core:
+        hard: 0
+        soft: 0
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000/pressure']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  real-browser:
+    image: ghcr.io/hyoban/puppeteer-real-browser-hono
+    container_name: real-browser
+    restart: always
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000']
+      interval: 30s
+      timeout: 10s
+      retries: 3

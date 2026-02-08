@@ -92,7 +92,7 @@
                    "podman-compose")
                  '()))))
  (services
-  (let* ((podman-apps (cond (pi-machine? '(calibre-web))
+  (let* ((podman-apps (cond (pi-machine? '(calibre-web miniflux))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
@@ -206,14 +206,6 @@
                                                   "--"
                                                   "guile" "-L" "." "app.scm")
                                             #:directory (string-append (getenv "HOME") "/fairy-ring")))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
-                                  (documentation "Start miniflux")
-                                  (provision '(miniflux))
-                                  (start #~(make-forkexec-constructor
-                                            #$(profile-podman-up)
-                                            #:directory (string-append (getenv "HOME") "/miniflux")))
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  (shepherd-service
