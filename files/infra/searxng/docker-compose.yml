@@ -1,0 +1,8 @@
+services:
+  readeck:
+    image: docker.io/searxng/searxng:latest
+    ports:
+      - "127.0.0.1:8086:8080"
+    volumes:
+      - ./config/:/etc/searxng/
+      - ./data/:/var/cache/searxng/
