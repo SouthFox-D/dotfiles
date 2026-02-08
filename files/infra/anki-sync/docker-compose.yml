@@ -1,0 +1,13 @@
+services:
+  anki:
+    image: ghcr.io/luckyturtledev/anki
+    container_name: anki
+    env_file:
+      - .env
+    environment:
+      - RUST_LOG=info
+    ports:
+      - 127.0.0.1:10880:8080
+    volumes:
+        - './data:/data'
+    restart: unless-stopped

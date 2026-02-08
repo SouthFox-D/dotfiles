@@ -92,7 +92,7 @@
                    "podman-compose")
                  '()))))
  (services
-  (let* ((podman-apps (cond (pi-machine? '(calibre-web miniflux))
+  (let* ((podman-apps (cond (pi-machine? '(calibre-web miniflux anki-sync))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
@@ -186,14 +186,6 @@
                                                   "-template"
                                                   "-port" "8082"
                                                   "-ip" "127.0.0.1")))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
-                                  (documentation "Start anki-sync")
-                                  (provision '(anki-sync))
-                                  (start #~(make-forkexec-constructor
-                                            #$(profile-podman-up)
-                                            #:directory (string-append (getenv "HOME") "/anki-sync")))
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  (shepherd-service
