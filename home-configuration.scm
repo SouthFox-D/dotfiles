@@ -22,11 +22,9 @@
 (load "common.scm")
 
 (define (profile-podman-up)
-  `(list "guix"
-    "shell" "-p"
-    ,(string-append (getenv "HOME") "/.guix-home/profile")
-    "--"
-    "podman" "compose" "up" "--force-recreate"))
+  `(list
+    ,(string-append (getenv "HOME") "/.guix-home/profile/bin/" "podman")
+    "compose" "up" "--force-recreate"))
 
 (define pc-group?
   (and touchable-machine?
@@ -64,6 +62,10 @@
                  '("aria2"
                    "webhook"
                    "podman"
+                   "podman-compose")
+                 '())
+             (if (equal? "basefox" (gethostname))
+                 '("podman"
                    "podman-compose")
                  '()))))
  (services
