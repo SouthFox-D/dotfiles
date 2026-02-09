@@ -1,0 +1,17 @@
+services:
+  voidauth:
+    image: docker.io/voidauth/voidauth:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18004:3000"
+    volumes:
+      - ./voidauth/config:/app/config
+      - ./voidauth/db:/app/db
+    env_file:
+      - .env
+    environment:
+      APP_URL: https://auth.southfox.me
+      DB_ADAPTER: sqlite
+      SIGNUP: false
+      SIGNUP_REQUIRES_APPROVAL: true
+      ENABLE_DEBUG: false
