@@ -13,7 +13,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data
+      - /tank/forgejo:/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - '127.0.0.1:18001:3000'
@@ -29,7 +29,7 @@ services:
       - GUIX_STATE_DIRECTORY=/tmp/guix-var
     volumes:
       - /run/user/1000/podman.sock:/var/run/docker.sock
-      - ./runner:/data:z
+      - /tank/forgejo-runner:/data
       - /gnu:/gnu
       - /var/guix:/var/guix
     networks:
