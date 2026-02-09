@@ -3,7 +3,8 @@ services:
     image: forgejo.ellis.link/continuwuation/continuwuity:main
     restart: unless-stopped
     volumes:
-      - ./db:/var/lib/continuwuity
+      - /tank/continuwuity:/var/lib/continuwuity
+      - /tank/continuwuity/media:/var/lib/continuwuity/media
       - /etc/resolv.conf:/etc/resolv.conf:ro
       #- ./continuwuity.toml:/etc/continuwuity.toml
     environment:

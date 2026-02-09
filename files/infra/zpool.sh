@@ -18,3 +18,11 @@ zfs create tank/data/forgejo-runner || true
 zfs set recordsize=64k tank/data/forgejo-runner
 zfs set atime=off tank/data/forgejo-runner
 zfs set sync=disabled tank/data/forgejo-runner
+
+zfs create tank/data/continuwuity || true
+zfs set recordsize=16k tank/data/continuwuity
+zfs set atime=off tank/data/continuwuity
+zfs set compression=zstd tank/data/continuwuity
+
+zfs create tank/data/continuwuity/media || true
+zfs set recordsize=128k tank/data/continuwuity/media
