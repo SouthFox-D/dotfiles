@@ -1,0 +1,39 @@
+networks:
+  forgejo:
+    external: false
+
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:14.0.2
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    restart: always
+    networks:
+      - forgejo
+    volumes:
+      - ./forgejo:/data
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - '127.0.0.1:18001:3000'
+      - '2222:22'
+    extra_hosts:
+      - "auth.southfox.me:host-gateway"
+  runner:
+    image: code.forgejo.org/forgejo/runner:12.6.3
+    restart: always
+    user: root
+    environment:
+      - GUIX_DAEMON_SOCKET=unix:///var/guix/daemon-socket/socket
+      - GUIX_STATE_DIRECTORY=/tmp/guix-var
+    volumes:
+      - /run/user/1000/podman.sock:/var/run/docker.sock
+      - ./runner:/data:z
+      - /gnu:/gnu
+      - /var/guix:/var/guix
+    networks:
+      - forgejo
+    extra_hosts:
+      - "git.southfox.me:host-gateway"
+    command: "forgejo-runner --config config.yml daemon"
