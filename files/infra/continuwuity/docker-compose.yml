@@ -1,0 +1,16 @@
+services:
+  homeserver:
+    image: forgejo.ellis.link/continuwuation/continuwuity:main
+    restart: unless-stopped
+    volumes:
+      - ./db:/var/lib/continuwuity
+      - /etc/resolv.conf:/etc/resolv.conf:ro
+      #- ./continuwuity.toml:/etc/continuwuity.toml
+    environment:
+      CONTINUWUITY_SERVER_NAME: uwu.southfox.me
+      CONTINUWUITY_ALLOW_REGISTRATION: 'false'
+      CONTINUWUITY_DATABASE_PATH: /var/lib/continuwuity
+      CONTINUWUITY_ADDRESS: 0.0.0.0
+      CONDUWUIT_URL_PREVIEW_URL_CONTAINS_ALLOWLIST: '[*]'
+    ports:
+      - '127.0.0.1:18002:8008'
