@@ -93,6 +93,7 @@
                  '()))))
  (services
   (let* ((podman-apps (cond (pi-machine? '(anki-sync calibre-web miniflux readeck searxng vaultwarden))
+                            ((equal? "basefox" (gethostname)) '(ntfy))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
@@ -262,14 +263,6 @@
                                   (start #~(make-forkexec-constructor
                                             #$(profile-podman-up)
                                             #:directory (string-append (getenv "HOME") "/continuwuity")))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
-                                  (documentation "Start ntfy")
-                                  (provision '(ntfy))
-                                  (start #~(make-forkexec-constructor
-                                            #$(profile-podman-up)
-                                            #:directory (string-append (getenv "HOME") "/ntfy")))
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  (shepherd-service
