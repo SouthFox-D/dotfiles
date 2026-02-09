@@ -35,9 +35,9 @@
         (let* ((app-sym  (car remaining))
                (app-name (symbol->string app-sym))
                (app-dir  (string-append (getenv "HOME") "/" app-name))
-               (src-path (string-append "files/infra/" app-name "/docker-compose.yml")))
+               (src-path (string-append "files/infra/" app-name "/container-compose.yml")))
           (loop (cdr remaining)
-                (cons `(,(string-append app-name "/docker-compose.yml") ,(local-file src-path))
+                (cons `(,(string-append app-name "/container-compose.yml") ,(local-file src-path))
                       files)
                 (cons (shepherd-service
                        (documentation (string-append "Start " app-name))
