@@ -93,7 +93,7 @@
                  '()))))
  (services
   (let* ((podman-apps (cond (pi-machine? '(anki-sync calibre-web miniflux readeck searxng vaultwarden))
-                            ((equal? "basefox" (gethostname)) '(forgejo ntfy continuwuity voidauth hedgedoc))
+                            ((equal? "basefox" (gethostname)) '(forgejo ntfy continuwuity voidauth hedgedoc es))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
@@ -241,14 +241,6 @@
          (append
           (list (simple-service 'base-shepherd home-shepherd-service-type
                                 (list
-                                 (shepherd-service
-                                  (documentation "Start es")
-                                  (provision '(es))
-                                  (start #~(make-forkexec-constructor
-                                            #$(profile-podman-up)
-                                            #:directory (string-append (getenv "HOME") "/es")))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
                                  (shepherd-service
                                   (documentation "Start podman-service")
                                   (provision '(podman-service))
