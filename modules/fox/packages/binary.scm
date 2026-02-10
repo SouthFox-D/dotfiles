@@ -370,3 +370,69 @@ implements auxiliary protocols that are mandatory to keep email reasonably secur
 (DKIM, SPF, DMARC, DANE, MTA-STS).")
    (properties '((upstream-name . "maddy")))
    (license license:gpl3)))
+
+(define-public restic-bin
+  (package
+   (name "restic-bin")
+   (version "0.18.1")
+   (source
+    (origin
+     (method url-fetch)
+     (uri (string-append "https://github.com/restic/restic"
+                         "/releases/download/v" version
+                         "/restic_" version "_linux_"
+                         (cond
+                          ((target-x86-64?) "amd64")
+                          ((target-aarch64?) "arm64"))
+                         ".bz2"))
+     (sha256
+      (base32 (cond
+               ((target-x86-64?) "0g9n3z28p4mss4z7hd8prwcjrwcavl65gq97lbdil5b7kpqkh238")
+               ((target-aarch64?) "0idx0v0272g16k7jlvc2wlvjq19l32rs6n60x6al0xiqvvfkzxc7"))))))
+   (build-system copy-build-system)
+   (arguments
+    `(#:phases
+      (modify-phases %standard-phases
+                     (replace 'install
+                              (lambda* (#:key outputs #:allow-other-keys)
+                                (let ((out (assoc-ref outputs "out"))
+                                      (bin (string-append "restic_" ,version "_linux_"
+                                                          ,(cond
+                                                            ((target-x86-64?) "amd64")
+                                                            ((target-aarch64?) "arm64")))))
+                                  (chmod bin #o755)
+                                  (rename-file bin "restic")
+                                  (install-file "restic" (string-append out "/bin"))))))))
+   (supported-systems '("x86_64-linux" "aarch64-linux"))
+   (home-page "https://restic.net")
+   (synopsis "Backup program with multiple revisions, encryption and more")
+   (description "Restic is a program that does backups right and was designed
+with the following principles in mind:
+
+@itemize
+@item Easy: Doing backups should be a frictionless process, otherwise you
+might be tempted to skip it.  Restic should be easy to configure and use, so
+that, in the event of a data loss, you can just restore it.  Likewise,
+restoring data should not be complicated.
+
+@item Fast: Backing up your data with restic should only be limited by your
+network or hard disk bandwidth so that you can backup your files every day.
+Nobody does backups if it takes too much time.  Restoring backups should only
+transfer data that is needed for the files that are to be restored, so that
+this process is also fast.
+
+@item Verifiable: Much more important than backup is restore, so restic
+enables you to easily verify that all data can be restored.  @item Secure:
+Restic uses cryptography to guarantee confidentiality and integrity of your
+data.  The location the backup data is stored is assumed not to be a trusted
+environment (e.g.  a shared space where others like system administrators are
+able to access your backups).  Restic is built to secure your data against
+such attackers.
+
+@item Efficient: With the growth of data, additional snapshots should only
+take the storage of the actual increment.  Even more, duplicate data should be
+de-duplicated before it is actually written to the storage back end to save
+precious backup space.
+@end itemize")
+   (license license:bsd-2)
+   (properties '((upstream-name . "restic")))))
