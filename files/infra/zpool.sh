@@ -38,3 +38,7 @@ zfs set recordsize=8k tank/data/hedgedoc/postgres18
 zfs set logbias=throughput tank/data/hedgedoc/postgres18
 zfs create tank/data/hedgedoc/uploads || true
 zfs set recordsize=128k tank/data/hedgedoc/uploads
+
+zfs create tank/data/voidauth || true
+zfs set recordsize=16k tank/data/voidauth
+zfs set atime=off tank/data/voidauth
