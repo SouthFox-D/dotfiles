@@ -10,7 +10,7 @@ services:
       - NTFY_CACHE_FILE=/var/lib/ntfy/cache.db
       - NTFY_AUTH_DEFAULT_ACCESS=deny-all
     volumes:
-      - ./db:/var/lib/ntfy/
+      - /tank/ntfy:/var/lib/ntfy/
     ports:
       - 127.0.0.1:18003:80
     healthcheck:

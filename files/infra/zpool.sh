@@ -26,3 +26,7 @@ zfs set compression=zstd tank/data/continuwuity
 
 zfs create tank/data/continuwuity/media || true
 zfs set recordsize=128k tank/data/continuwuity/media
+
+zfs create tank/data/ntfy || true
+zfs set recordsize=16k tank/data/ntfy
+zfs set atime=off tank/data/ntfy
