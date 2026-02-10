@@ -30,3 +30,11 @@ zfs set recordsize=128k tank/data/continuwuity/media
 zfs create tank/data/ntfy || true
 zfs set recordsize=16k tank/data/ntfy
 zfs set atime=off tank/data/ntfy
+
+zfs create -p tank/data/hedgedoc || true
+zfs set atime=off tank/data/hedgedoc
+zfs create tank/data/hedgedoc/postgres18 || true
+zfs set recordsize=8k tank/data/hedgedoc/postgres18
+zfs set logbias=throughput tank/data/hedgedoc/postgres18
+zfs create tank/data/hedgedoc/uploads || true
+zfs set recordsize=128k tank/data/hedgedoc/uploads

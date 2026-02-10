@@ -6,7 +6,7 @@ services:
       - POSTGRES_HOST_AUTH_METHOD=trust
       - POSTGRES_DB=hedgedoc
     volumes:
-      - ./postgres18:/var/lib/postgresql
+      - /tank/hedgedoc/postgres18:/var/lib/postgresql
     restart: always
   app:
     # Make sure to use the latest release from https://hedgedoc.org/latest-release
@@ -20,7 +20,7 @@ services:
       CMD_ALLOW_ANONYMOUS: "false"
       CMD_ALLOW_ANONYMOUS_EDITS: "true"
     volumes:
-      - ./uploads:/hedgedoc/public/uploads
+      - /tank/hedgedoc/uploads:/hedgedoc/public/uploads
     extra_hosts:
       - "auth.southfox.me:host-gateway"
     ports:
