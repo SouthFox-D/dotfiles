@@ -440,11 +440,11 @@ precious backup space.
 (define-public atuin-bin
   (package
    (name "atuin-bin")
-   (version "v18.2.0")
+   (version "v18.12.0")
    (source (origin
             (method url-fetch)
             (uri (string-append
-                  "https://github.com/atuinsh/atuin/releases/download/v"
+                  "https://github.com/atuinsh/atuin/releases/download/"
                   version "/atuin-" (cond ((target-aarch64?)
                                             "aarch64")
                                            ((target-x86-64?)
