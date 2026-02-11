@@ -436,3 +436,36 @@ precious backup space.
 @end itemize")
    (license license:bsd-2)
    (properties '((upstream-name . "restic")))))
+
+(define-public atuin-bin
+  (package
+   (name "atuin-bin")
+   (version "v18.2.0")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/atuinsh/atuin/releases/download/v"
+                  version "/atuin-" (cond ((target-aarch64?)
+                                            "aarch64")
+                                           ((target-x86-64?)
+                                            "x86_64"))
+                  "-unknown-linux-musl.tar.gz"))
+            (sha256
+             (base32 (cond ((target-aarch64?)
+                            "10b1xgc3pffv3s7iwiyni8h0zmhfg7sl4yw0ljbpixs9pnvsfdsh")
+                           ((target-x86-64?)
+                            "0h7n2wil3wcn1wad29j2s38irkyi0kv9liyvqkiys72cbwdqs1j8"))))))
+   (build-system copy-build-system)
+   (arguments
+    (list
+     #:install-plan
+     #~'(("atuin" "bin/"))))
+   (supported-systems (list "aarch64-linux" "x86_64-linux"))
+   (home-page "https://atuin.sh/")
+   (synopsis "Magical shell history ")
+   (description "Atuin replaces your existing shell history with a SQLite
+database, and records additional context for your commands. Additionally,
+it provides optional and fully encrypted synchronisation of your history
+between machines, via an Atuin server.")
+   (license license:expat)
+   (properties '((upstream-name . "atuin")))))
