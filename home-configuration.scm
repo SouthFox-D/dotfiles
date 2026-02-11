@@ -58,6 +58,7 @@
  (packages (specifications->packages
             (append
              (list
+              "atuin-bin"
               "fzf"
               "glibc-locales"
               "zellij-bin"
