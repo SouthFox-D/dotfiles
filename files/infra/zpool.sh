@@ -9,6 +9,7 @@
 #     tank nvme-xxxxxx
 #zfs set canmount=off tank
 zfs create -o mountpoint=/tank tank/data
+zfs set canmount=off tank/data
 zfs allow southfox snapshot,destroy,mount,userprop tank/data
 
 zfs create tank/data/forgejo || true
