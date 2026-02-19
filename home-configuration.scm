@@ -135,12 +135,7 @@
                       )
                     (if deck-machine?
                         `(("BN/World of Warcraft/_retail_/Interface/AddOns"
-                           ,(directory-union "AddOns" (list
-                                                       cell
-                                                       consoleport
-                                                       deadly-boss-mods
-                                                       immersion
-                                                       weakauras))))
+                           ,(directory-union "AddOns" (list cell immersion))))
                         '())))))
      (if (not (null? app-services))
          (list (simple-service 'podman-apps
