@@ -4,6 +4,7 @@
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix utils)
+  #:use-module (gnu packages)
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages python-build)
@@ -88,3 +89,62 @@
    (description
     "Anki's shared backend and web components, and the Qt frontend.")
    (license license:agpl3+)))
+
+(define-public python-3.14
+  (package
+   (inherit python-3.12)
+   (name "python")
+   (version "3.14.3")
+   (source
+    (origin
+     (method url-fetch)
+     (uri (string-append "https://www.python.org/ftp/python/" version
+                         "/Python-" version ".tar.xz"))
+     (sha256
+      (base32 "0awhbpl1ydwwb85rm39gqxkd5maafxl2rl4y2lbzx0ddx54mazd9"))
+     (patches (search-patches "python-3-deterministic-build-info.patch"))
+     (modules '((guix build utils)))
+     (snippet '(begin
+                   ;; Delete the bundled copy of libexpat.
+                   (delete-file-recursively "Modules/expat")
+                   (substitute* "Modules/Setup"
+                     ;; Link Expat instead of embedding the bundled one.
+                     (("^#pyexpat.*")
+                      "pyexpat pyexpat.c -lexpat\n"))
+                   ;; Delete windows binaries
+                   (for-each delete-file
+                             (find-files "Lib/distutils/command" "\\.exe$"))))))
+    (arguments
+     (substitute-keyword-arguments
+      (package-arguments python-3.12)
+      ((#:configure-flags flags)
+       #~(append #$flags 
+                 ;; XXX: These flags makes Python significantly faster,
+                 ;; but leads to non-reproducible binaries.
+                 `("--with-lto" "--enable-optimizations"
+                   ,(format #f "PROFILE_TASK=-m test --pgo -j~d --exclude test_generators"
+                            (parallel-job-count)))))
+      ((#:make-flags flags)
+       #~(list (string-join
+                (append #$flags
+                        '("test_processes"
+                          "test_signal"
+                          "test_ctypes"
+                          "test_generators"
+                          "test_importlib"
+                          "test_pathlib"
+                          "test_pdb"
+                          "test_pkgutil"
+                          "test_regrtest"
+                          "test_shutil"
+                          "test_tarfile"
+                          "test_urllib2"
+                          "test_urllibnet"
+                          "test_zipfile"
+                          "test_zipapp"
+                          "test_zipimport_support"
+                          "test_zipimport")))))
+      ((#:phases phases)
+       #~(modify-phases #$phases
+           (replace 'install-sitecustomize.py
+                    #$(customize-site version))))))))
