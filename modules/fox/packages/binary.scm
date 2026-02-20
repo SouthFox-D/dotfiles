@@ -469,3 +469,33 @@ it provides optional and fully encrypted synchronisation of your history
 between machines, via an Atuin server.")
    (license license:expat)
    (properties '((upstream-name . "atuin")))))
+
+(define-public act-bin
+  (package
+   (name "act-bin")
+   (version "v0.2.84")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/nektos/act/releases/download/"
+                  version "/act_Linux_" (cond ((target-aarch64?)
+                                            "arm64")
+                                           ((target-x86-64?)
+                                            "x86_64"))
+                  ".tar.gz"))
+            (sha256
+             (base32 (cond ((target-aarch64?)
+                            "0p3scxl9znmpcrhzwl1qix6x9yaikyycjmn960bv0bw6qhkpyv0i")
+                           ((target-x86-64?)
+                            "1qhngr97wd35mi4r5hz43wrml9p1gsj3yb95sc5za3yqn1gm5m0r"))))))
+   (build-system copy-build-system)
+   (arguments
+    (list
+     #:install-plan
+     #~'(("act" "bin/"))))
+   (supported-systems (list "aarch64-linux" "x86_64-linux"))
+   (home-page "https://nektosact.com/")
+   (synopsis "Run your GitHub Actions locally")
+   (description "Think globally, act locally.")
+   (license license:expat)
+   (properties '((upstream-name . "act")))))
