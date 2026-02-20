@@ -128,6 +128,8 @@
        #~(list (string-join
                 (append #$flags
                         '("test_processes"
+                          "test_subprocess"
+                          "test_os"
                           "test_signal"
                           "test_ctypes"
                           "test_generators"
