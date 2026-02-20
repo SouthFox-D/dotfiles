@@ -499,3 +499,36 @@ between machines, via an Atuin server.")
    (description "Think globally, act locally.")
    (license license:expat)
    (properties '((upstream-name . "act")))))
+
+(define-public uv-bin
+  (package
+   (name "uv-bin")
+   (version "0.10.4")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/astral-sh/uv/releases/download/"
+                  version "/uv-" (cond ((target-aarch64?)
+                                        "aarch64")
+                                       ((target-x86-64?)
+                                        "x86_64"))
+                  "-unknown-linux-musl.tar.gz"))
+            (sha256
+             (base32 (cond ((target-aarch64?)
+                            "1k900crzir64ifzzar76q8kbhlfc3gndprv1yw517yys6484dz42")
+                           ((target-x86-64?)
+                            "15hihyn680cyqgkn19anl2ncbhzyb4kfghc6l1dic2m3rsbz1b8q"))))))
+   (build-system copy-build-system)
+   (arguments
+    (list
+     #:install-plan
+     #~'(("uv" "bin/") ("uvx" "bin/"))))
+   (supported-systems (list "aarch64-linux" "x86_64-linux"))
+   (home-page "https://docs.astral.sh/uv/")
+   (synopsis "Python package and project manager written in Rust")
+   (description
+    "@command{uv} is a high-performance Python package and project manager
+written in Rust, known for its execution speed and compatibility with existing
+tools.")
+   (license (list license:asl2.0 license:expat))
+   (properties '((upstream-name . "uv")))))
