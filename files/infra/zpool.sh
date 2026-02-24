@@ -52,3 +52,6 @@ zfs set recordsize=8k tank/data/nextcloud/postgresql
 zfs create tank/data/nextcloud/data || true
 zfs set recordsize=128k tank/data/nextcloud/data
 zfs set snapdir=hidden tank/data/nextcloud/data
+
+zfs create tank/data/guix-publish || true
+zfs set atime=off tank/data/guix-publish

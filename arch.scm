@@ -175,7 +175,17 @@
           (simple-service
            'server-timer
            arch-shepherd-service-type
-           (list renew-cert-job))))
+           (list renew-cert-job
+                 (shepherd-service
+                           (documentation "Start guix publish")
+                           (provision '(guix-publish))
+                           (start #~(make-forkexec-constructor
+                                     (list "/var/guix/profiles/per-user/root/current-guix/bin/guix" "publish"
+                                           "--user=nobody" "--cache=/tank/guix-publish"
+                                           "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
+                           (stop #~(make-kill-destructor))
+                           (auto-start? #t))
+                 ))))
         ((equal? "mastfox" (gethostname))
          (list
           (service
