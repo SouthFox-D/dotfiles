@@ -2,7 +2,7 @@ services:
   db:
     image: docker.io/library/postgres:18
     env_file:
-      - /tank/nextcloud/psql/.env
+      - /tank/nextcloud/postgresql/.env
     volumes:
       - /tank/nextcloud/postgresql:/var/lib/postgresql
     healthcheck:
