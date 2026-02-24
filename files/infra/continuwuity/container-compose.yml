@@ -1,6 +1,6 @@
 services:
   homeserver:
-    image: forgejo.ellis.link/continuwuation/continuwuity:v0.5.4
+    image: forgejo.ellis.link/continuwuation/continuwuity:v0.5.5
     restart: unless-stopped
     volumes:
       - /tank/continuwuity:/var/lib/continuwuity
