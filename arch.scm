@@ -173,9 +173,9 @@
                                   ,(file-append libfprint-focaltech "/usr/lib64/libfprint-2.so")))))
               '())))
         ((equal? "basefox" (gethostname))
-         (simple-service 'extre-packages arch-profile-service-type
-                         (specifications->packages (list "restic-bin")))
          (list
+          (simple-service 'extre-packages arch-profile-service-type
+                          (specifications->packages (list "restic-bin")))
           (service arch-files-service-type
                    (list
                     `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
