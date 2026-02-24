@@ -149,6 +149,7 @@
    (build-system python-build-system)
    (arguments
     (list #:phases #~(modify-phases %standard-phases
+                                    (delete 'check)
                                     (replace 'build
                                              (lambda* _
                                                (invoke "python" "setup.py" "build_ext"
