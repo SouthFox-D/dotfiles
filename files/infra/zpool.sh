@@ -51,3 +51,4 @@ zfs create tank/data/nextcloud/postgresql || true
 zfs set recordsize=8k tank/data/nextcloud/postgresql
 zfs create tank/data/nextcloud/data || true
 zfs set recordsize=128k tank/data/nextcloud/data
+zfs set snapdir=hidden tank/data/nextcloud/data
