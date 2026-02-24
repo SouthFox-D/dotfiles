@@ -61,7 +61,7 @@ with the latest updates from the community.")
    (source (origin
             (method url-fetch)
             (uri (string-append
-                  "https://files.southfox.gay/public.php/dav/files/ciyRQ2STx79ewCa"
+                  "https://files.southfox.gay/public.php/dav/files/ipzWgCdKYpjkTXM"
                   "/libfprint-2-2_1.94.4%2Btod1_suse_all_x64_20250219.install"))
             (file-name (string-append name ".tar.gz"))
             (sha256
