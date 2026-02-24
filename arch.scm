@@ -175,7 +175,7 @@
         ((equal? "basefox" (gethostname))
          (list
           (simple-service 'extre-packages arch-profile-service-type
-                          (specifications->packages (list "restic-bin")))
+                          (list restic-bin))
           (service arch-files-service-type
                    (list
                     `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
