@@ -263,7 +263,7 @@ create network proxy servers, clients and transparent proxies.")
    (source (origin
             (method url-fetch)
             (uri (string-append
-                  "https://download-cdn.resilio.com/stable/linux/arm64/0/resilio-sync_"
+                  "https://files.southfox.gay/public.php/dav/files/ipzWgCdKYpjkTXM/resilio-sync_"
                   (cond ((target-aarch64?)
                          "arm64")
                         ((target-x86-64?)
