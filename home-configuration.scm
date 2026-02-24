@@ -94,7 +94,7 @@
                  '()))))
  (services
   (let* ((podman-apps (cond (pi-machine? '(anki-sync calibre-web miniflux readeck searxng vaultwarden))
-                            ((equal? "basefox" (gethostname)) '(forgejo ntfy continuwuity voidauth hedgedoc es))
+                            ((equal? "basefox" (gethostname)) '(forgejo ntfy continuwuity voidauth hedgedoc es nextcloud))
                             (else '())))
          (configs      (compose-podman-services podman-apps))
          (app-files    (car configs))
