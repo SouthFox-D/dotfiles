@@ -127,6 +127,13 @@
    #~(calendar-event #:days-of-month '(1) #:hours '(1) #:minutes '(0))
    (list "certbot" "renew" "--nginx")))
 
+(define backup-job
+  (shepherd-timer
+   '(backup)
+   #~(calendar-event #:hours '(5) #:minutes '(0))
+   #~(#$(string-append %arch-profile "/files/usr/bin/infra-backup")
+        #$(gethostname))))
+
 (define (otd-files-service)
   (simple-service
    'otd-arch-file
@@ -166,26 +173,36 @@
                                   ,(file-append libfprint-focaltech "/usr/lib64/libfprint-2.so")))))
               '())))
         ((equal? "basefox" (gethostname))
+         (simple-service 'extre-packages arch-profile-service-type
+                         (specifications->packages (list "restic-bin")))
          (list
+          (service arch-files-service-type
+                   (list
+                    `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
           (service
            arch-account-deploy-service-type
            (list (arch-account-configuration
                   (name (getenv "SUDO_USER") )
                   (shell "zsh"))))
+          (service
+           fox-template-deploy-service-type
+           (list (fox-template-configuration
+                  (secret '("AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY"
+                            "RESTIC_REPOSITORY" "RESTIC_PASSWORD")))))
           (simple-service
            'server-timer
            arch-shepherd-service-type
-           (list renew-cert-job
+           (list backup-job
+                 renew-cert-job
                  (shepherd-service
-                           (documentation "Start guix publish")
-                           (provision '(guix-publish))
-                           (start #~(make-forkexec-constructor
-                                     (list "/var/guix/profiles/per-user/root/current-guix/bin/guix" "publish"
-                                           "--user=nobody" "--cache=/tank/guix-publish"
-                                           "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
-                           (stop #~(make-kill-destructor))
-                           (auto-start? #t))
-                 ))))
+                  (documentation "Start guix publish")
+                  (provision '(guix-publish))
+                  (start #~(make-forkexec-constructor
+                            (list "/var/guix/profiles/per-user/root/current-guix/bin/guix" "publish"
+                                  "--user=nobody" "--cache=/tank/guix-publish"
+                                  "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
+                  (stop #~(make-kill-destructor))
+                  (auto-start? #t))))))
         ((equal? "mastfox" (gethostname))
          (list
           (service
@@ -216,11 +233,7 @@
           (simple-service
            'server-timer
            arch-shepherd-service-type
-           (list (shepherd-timer
-                  '(backup)
-                  #~(calendar-event #:hours '(5) #:minutes '(0))
-                  #~(#$(string-append %arch-profile "/files/usr/bin/infra-backup")
-                       #$(gethostname)))
+           (list backup-job
                  renew-cert-job))))
         ((equal? "alifox" (gethostname))
          (list
