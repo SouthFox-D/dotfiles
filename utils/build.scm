@@ -4,15 +4,16 @@
              (ice-9 popen))
 
 (define fox-packages
-  (pk
-   (map (lambda (p) (package-name p))
-        (fold-packages
-         (lambda (a b)
-           (cons a b))
-         '() (scheme-modules "modules")))))
+  (fold-packages
+   (lambda (pkg lst)
+     (if (assoc-ref (package-properties pkg) 'skip-ci-build)
+         lst
+         (cons pkg lst)))
+   '()
+   (scheme-modules "modules")))
 
 (define (build-command package)
-  (pk (string-join `("guix" "build" "-L" "modules" ,package) " ")))
+  (pk (string-join `("guix" "build" "-L" "modules" ,(package-name package)) " ")))
 
 (map (lambda (package)
        (let ((port (open-output-pipe (build-command package))))
