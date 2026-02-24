@@ -44,3 +44,10 @@ zfs set recordsize=128k tank/data/hedgedoc/uploads
 zfs create tank/data/voidauth || true
 zfs set recordsize=16k tank/data/voidauth
 zfs set atime=off tank/data/voidauth
+
+zfs create tank/data/nextcloud || true
+zfs set atime=off tank/data/nextcloud
+zfs create tank/data/nextcloud/postgresql || true
+zfs set recordsize=8k tank/data/nextcloud/postgresql
+zfs create tank/data/nextcloud/data || true
+zfs set recordsize=128k tank/data/nextcloud/data
