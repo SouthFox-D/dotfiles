@@ -10,8 +10,8 @@ services:
       - RUN_MIGRATIONS=1
       - MEDIA_PROXY_MODE=all
       - BASE_URL=https://rss.southfox.gay
-      - HTTP_PROXY=http://10.89.0.1:10809
-      - HTTPS_PROXY=http://10.89.0.1:10809
+      - HTTP_PROXY=http://host.containers.internal:10809
+      - HTTPS_PROXY=http://host.containers.internal:10809
       - NO_PROXY=localhost,127.0.0.1,db,rsshub
   db:
     image: docker.io/library/postgres:18
@@ -36,7 +36,7 @@ services:
       NODE_ENV: production
       PORT: 80
       CACHE_TYPE: memory
-      PROXY_URI: 'http://10.89.0.1:10809'
+      PROXY_URI: 'http://host.containers.internal:10809'
       PUPPETEER_WS_ENDPOINT: 'ws://browserless:3000'
       PUPPETEER_REAL_BROWSER_SERVICE: 'http://real-browser:3000'
     depends_on:
