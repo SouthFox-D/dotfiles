@@ -62,9 +62,18 @@
   (backup-stdin "/root/mastodon" "mastfox" "mastodon-backup"
                 ["sh" "-c" "/usr/bin/docker-compose exec -T db pg_dumpall -U postgres"]))
 
+(defn backup-pifox []
+  (setv (get os.environ "HTTP_PROXY") "http://127.0.0.1:10809")
+  (setv (get os.environ "HTTPS_PROXY") "http://127.0.0.1:10809")
+  (backup-stdin
+    "/home/southfox/miniflux" "pifox" "miniflux-backup"
+    ["sh" "-c" "/home/southfox/.guix-home/profile/bin/podman-compose exec -T db pg_dumpall -U miniflux"])
+  )
+
+(set-restic-env)
 (when (= args.group "mastfox")
-  (set-restic-env)
   (backup-mastfox))
 (when (= args.group "basefox")
-  (set-restic-env)
   (backup-basefox))
+(when (= args.group "pifox")
+  (backup-pifox))
