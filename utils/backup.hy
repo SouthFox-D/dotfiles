@@ -60,7 +60,12 @@
 
 (defn backup-mastfox []
   (backup-stdin "/root/mastodon" "mastfox" "mastodon-backup"
-                ["sh" "-c" "/usr/bin/docker-compose exec -T db pg_dumpall -U postgres"]))
+                ["sh" "-c" "/usr/bin/docker-compose exec -T db pg_dumpall -U postgres"])
+
+  (os.chdir "/var/lib/maddy")
+  (run-cmd ["sqlite3" "imapsql.db" ".backup 'backup.sqlite'"])
+  (backup-generic "/var/lib/maddy" "mastfox" "maddy-backup")
+  (os.remove "backup.sqlite"))
 
 (defn backup-pifox []
   (setv (get os.environ "HTTP_PROXY") "http://127.0.0.1:10809")
