@@ -131,8 +131,8 @@
   (shepherd-timer
    '(backup)
    #~(calendar-event #:hours '(5) #:minutes '(0))
-   #~(#$(string-append %arch-profile "/files/usr/bin/infra-backup")
-        #$(gethostname))))
+   #~(#$(string-append %arch-profile "/profile/bin/hy")
+         "/usr/bin/infra-backup" #$(gethostname))))
 
 (define (otd-files-service)
   (simple-service
@@ -152,7 +152,9 @@
   (list
    (simple-service 'backup-package
                    arch-profile-service-type
-                   (list restic-bin))
+                   (append (list restic-bin)
+                           (specifications->packages
+                            (list "python-hy" "podman" "podman-compose"))))
    (simple-service 'backup-file-service
                    arch-files-service-type
                    (list

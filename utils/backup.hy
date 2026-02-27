@@ -65,6 +65,7 @@
 (defn backup-pifox []
   (setv (get os.environ "HTTP_PROXY") "http://127.0.0.1:10809")
   (setv (get os.environ "HTTPS_PROXY") "http://127.0.0.1:10809")
+  (setv (get os.environ "PATH") (+ "/root/.guix-arch/profile/bin") ":" (get os.environ "PATH"))
   (backup-stdin
     "/home/southfox/miniflux" "pifox" "miniflux-backup"
     ["sh" "-c" "/home/southfox/.guix-home/profile/bin/podman-compose exec -T db pg_dumpall -U miniflux"])
