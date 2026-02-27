@@ -148,6 +148,25 @@
     `("usr/share/libinput/30-vendor-opentabletdriver.quirks"
       ,(file-append opentabletdriver-bin "/usr/share/libinput/30-vendor-opentabletdriver.quirks")))))
 
+(define (infra-backup-services)
+  (list
+   (simple-service 'backup-package
+                   arch-profile-service-type
+                   (list restic-bin))
+   (simple-service 'backup-file-service
+                   arch-files-service-type
+                   (list
+                    `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
+   (simple-service 'backup-secret
+                   fox-template-deploy-service-type
+                   (list (fox-template-configuration
+                          (secret '("AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY"
+                                    "RESTIC_REPOSITORY" "RESTIC_PASSWORD")))))
+   (simple-service
+    'backup-timer
+    arch-shepherd-service-type
+    (list backup-job))))
+
 (define (arch-services)
   (cond (touchable-machine?
          (append
@@ -173,36 +192,25 @@
                                   ,(file-append libfprint-focaltech "/usr/lib64/libfprint-2.so")))))
               '())))
         ((equal? "basefox" (gethostname))
-         (list
-          (simple-service 'extre-packages arch-profile-service-type
-                          (list restic-bin))
-          (service arch-files-service-type
-                   (list
-                    `("usr/bin/infra-backup" ,(local-file "utils/backup.hy" #:recursive? #t))))
-          (service
-           arch-account-deploy-service-type
-           (list (arch-account-configuration
-                  (name (getenv "SUDO_USER") )
-                  (shell "zsh"))))
-          (service
-           fox-template-deploy-service-type
-           (list (fox-template-configuration
-                  (secret '("AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY"
-                            "RESTIC_REPOSITORY" "RESTIC_PASSWORD")))))
-          (simple-service
-           'server-timer
-           arch-shepherd-service-type
-           (list backup-job
-                 renew-cert-job
-                 (shepherd-service
-                  (documentation "Start guix publish")
-                  (provision '(guix-publish))
-                  (start #~(make-forkexec-constructor
-                            (list "/var/guix/profiles/per-user/root/current-guix/bin/guix" "publish"
-                                  "--user=nobody" "--cache=/tank/guix-publish"
-                                  "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
-                  (stop #~(make-kill-destructor))
-                  (auto-start? #t))))))
+         (append
+          (list
+           (service arch-account-deploy-service-type
+                    (list (arch-account-configuration
+                           (name (getenv "SUDO_USER") )
+                           (shell "zsh"))))
+           (simple-service 'server-timer
+                           arch-shepherd-service-type
+                           (list renew-cert-job
+                                 (shepherd-service
+                                  (documentation "Start guix publish")
+                                  (provision '(guix-publish))
+                                  (start #~(make-forkexec-constructor
+                                            (list "/var/guix/profiles/per-user/root/current-guix/bin/guix" "publish"
+                                                  "--user=nobody" "--cache=/tank/guix-publish"
+                                                  "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
+                                  (stop #~(make-kill-destructor))
+                                  (auto-start? #t)))))
+          (infra-backup-services)))
         ((equal? "mastfox" (gethostname))
          (list
           (service
@@ -218,18 +226,18 @@
                     `("etc/systemd/system/multi-user.target.wants/maddy.service"
                       ,(file-append maddy-bin "/etc/systemd/system/maddy.service"))))
           (simple-service 'maddy-config-ensure arch-sync-service-type
-                         #~(begin
-                             (define (user-exists? user)
-                               (catch #t
-                                 (lambda ()
-                                   (if (getpwnam user) #t #f))
-                                 (lambda (key . args)
-                                   #f)))
-                             (unless (user-exists? "maddy")
-                               (system* "useradd" "-mrU" "-s" "/sbin/nologin" "-d" "/var/lib/maddy" "maddy"))
-                             (system* "setfacl" "-R" "-m"  "u:maddy:rX" "/etc/letsencrypt/live" "/etc/letsencrypt/archive")
-                             (system* "systemctl" "daemon-reload")
-                             (system* "systemctl" "start" "maddy")))
+                          #~(begin
+                              (define (user-exists? user)
+                                (catch #t
+                                  (lambda ()
+                                    (if (getpwnam user) #t #f))
+                                  (lambda (key . args)
+                                    #f)))
+                              (unless (user-exists? "maddy")
+                                (system* "useradd" "-mrU" "-s" "/sbin/nologin" "-d" "/var/lib/maddy" "maddy"))
+                              (system* "setfacl" "-R" "-m"  "u:maddy:rX" "/etc/letsencrypt/live" "/etc/letsencrypt/archive")
+                              (system* "systemctl" "daemon-reload")
+                              (system* "systemctl" "start" "maddy")))
           (simple-service
            'server-timer
            arch-shepherd-service-type
