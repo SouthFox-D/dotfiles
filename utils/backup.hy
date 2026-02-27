@@ -76,10 +76,14 @@
         "exec -T db pg_dumpall -U miniflux")])
 
   (os.chdir "/home/southfox/readeck")
-  (run-cmd ["sqlite3" "data/data/db.sqlite3"  ".backup 'data/data/backup.sqlite'"])
+  (run-cmd ["sqlite3" "data/data/db.sqlite3" ".backup 'data/data/backup.sqlite'"])
   (backup-generic "/home/southfox/readeck" "pifox" "readeck-backup")
   (os.remove "data/data/backup.sqlite")
-  )
+
+  (os.chdir "/home/southfox/vaultwarden")
+  (run-cmd ["sqlite3" "vw-data/db.sqlite3" ".backup 'vw-data/backup.sqlite'"])
+  (backup-generic "/home/southfox/readeck" "pifox" "vaultwarden-backup")
+  (os.remove "vw-data/backup.sqlite"))
 
 (set-restic-env)
 (when (= args.group "mastfox")
