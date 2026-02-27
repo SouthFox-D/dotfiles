@@ -66,11 +66,12 @@
   (setv (get os.environ "HTTP_PROXY") "http://127.0.0.1:10809")
   (setv (get os.environ "HTTPS_PROXY") "http://127.0.0.1:10809")
   (setv (get os.environ "PATH")
-        (+ "/home/southfox/.guix-home/profile/bin" ":" (get os.environ "PATH")))
+        (+ "/root/.guix-arch/profile/bin" ":" (get os.environ "PATH")))
   (backup-stdin
     "/home/southfox/miniflux" "pifox" "miniflux-backup"
     ["sh" "-c"
      (+ "sudo -u southfox "
+        "PATH=/home/southfox/.guix-home/profile/bin:$PATH "
         "/home/southfox/.guix-home/profile/bin/podman-compose "
         "exec -T db pg_dumpall -U miniflux")]))
 
