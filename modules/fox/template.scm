@@ -7,6 +7,7 @@
   #:use-module (guix modules)
   #:use-module (guix records)
   #:use-module (gnu services)
+  #:use-module (srfi srfi-1)
   #:export (fox-template-deploy-service-type
             fox-template-configuration))
 
@@ -56,16 +57,8 @@
              (lambda (port)
                (put-string port result-string)))))
 
-       (define secret-list '#$(filter (lambda (s) (string? s))
-                                      (apply append (map (lambda (c)
-                                                           (fox-template-configuration-secret c)) config))))
-       (define file-list '#$(filter (lambda (f) (pair? f))
-                                     (map (lambda (c)
-                                            (if (pair? (fox-template-configuration-template c))
-                                                (cons (car (fox-template-configuration-template c))
-                                                      (cdr (fox-template-configuration-template c)))
-                                                '()))
-                                          config)))
+       (define secret-list '#$@(fox-template-configuration-secret config))
+       (define file-list '#$@(fox-template-configuration-template config))
 
        (secret-put secret-list)
        (for-each
@@ -85,6 +78,12 @@
                           (list `("usr/bin/cf-ky"
                                   ;; TODO Is there a better way?
                                   ,(local-file  "../../utils/cf-kv.hy" #:recursive? #t)))))))
-                (compose identity)
-                (extend append)
+                (compose concatenate)
+                (extend (lambda (config extra-configs)
+                          (fox-template-configuration
+                           (secret (append (fox-template-configuration-secret config)
+                                           (map (lambda (c) (fox-template-configuration-secret c)) extra-configs)))
+                           (template (append (fox-template-configuration-template config)
+                                             (map (lambda (c) (fox-template-configuration-template c)) extra-configs))))))
+                (default-value (fox-template-configuration))
                 (description "Run gexps on sync")))

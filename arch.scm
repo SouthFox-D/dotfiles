@@ -162,10 +162,9 @@
                    (list (fox-template-configuration
                           (secret '("AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY"
                                     "RESTIC_REPOSITORY" "RESTIC_PASSWORD")))))
-   (simple-service
-    'backup-timer
-    arch-shepherd-service-type
-    (list backup-job))))
+   (simple-service 'backup-timer
+                   arch-shepherd-service-type
+                   (list backup-job))))
 
 (define (arch-services)
   (cond (touchable-machine?
