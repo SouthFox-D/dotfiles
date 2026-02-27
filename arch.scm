@@ -154,7 +154,7 @@
                    arch-profile-service-type
                    (append (list restic-bin)
                            (specifications->packages
-                            (list "python-hy"))))
+                            (list "python-hy" "sqlite"))))
    (simple-service 'backup-file-service
                    arch-files-service-type
                    (list

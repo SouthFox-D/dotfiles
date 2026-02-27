@@ -73,7 +73,13 @@
      (+ "sudo -u southfox "
         "PATH=/home/southfox/.guix-home/profile/bin:$PATH "
         "/home/southfox/.guix-home/profile/bin/podman-compose "
-        "exec -T db pg_dumpall -U miniflux")]))
+        "exec -T db pg_dumpall -U miniflux")])
+
+  (os.chdir "/home/southfox/readeck")
+  (run-cmd ["sqlite3" "data/data/db.sqlite3"  ".backup 'data/data/backup.sqlite'"])
+  (backup-generic "/home/southfox/readeck" "pifox" "readeck-backup")
+  (os.remove "data/data/backup.sqlite")
+  )
 
 (set-restic-env)
 (when (= args.group "mastfox")
