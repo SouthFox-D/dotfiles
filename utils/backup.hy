@@ -68,8 +68,10 @@
   (setv (get os.environ "PATH") (+ "/root/.guix-arch/profile/bin" ":" (get os.environ "PATH")))
   (backup-stdin
     "/home/southfox/miniflux" "pifox" "miniflux-backup"
-    ["sh" "-c" "/home/southfox/.guix-home/profile/bin/podman-compose exec -T db pg_dumpall -U miniflux"])
-  )
+    ["sh" "-c"
+     (+ "sudo -u southfox "
+        "/home/southfox/.guix-home/profile/bin/podman-compose "
+        "exec -T db pg_dumpall -U miniflux")]))
 
 (set-restic-env)
 (when (= args.group "mastfox")
