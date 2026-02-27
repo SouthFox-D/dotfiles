@@ -270,8 +270,8 @@
                                                           "podman" "podman-compose")))
           (service
            fox-template-deploy-service-type
-           (list (fox-template-configuration
-                  (template `(,(local-file "files/smartdns/smartdns.conf")
+           (fox-template-configuration
+            (template (list `(,(local-file "files/smartdns/smartdns.conf")
                               "/etc/smartdns/smartdns.conf")))))
           (service arch-files-service-type
                    (list

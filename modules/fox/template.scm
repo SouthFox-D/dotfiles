@@ -58,7 +58,7 @@
                (put-string port result-string)))))
 
        (define secret-list '#$@(fox-template-configuration-secret config))
-       (define file-list '#$@(fox-template-configuration-template config))
+       (define file-list '#$(fox-template-configuration-template config))
 
        (secret-put secret-list)
        (for-each
@@ -83,7 +83,7 @@
                           (fox-template-configuration
                            (secret (append (fox-template-configuration-secret config)
                                            (map (lambda (c) (fox-template-configuration-secret c)) extra-configs)))
-                           (template (append (fox-template-configuration-template config)
-                                             (map (lambda (c) (fox-template-configuration-template c)) extra-configs))))))
+                           (template (remove null? (append (fox-template-configuration-template config)
+                                                          (map (lambda (c) (fox-template-configuration-template c)) extra-configs)))))))
                 (default-value (fox-template-configuration))
                 (description "Run gexps on sync")))
