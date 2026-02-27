@@ -154,7 +154,7 @@
                    arch-profile-service-type
                    (append (list restic-bin)
                            (specifications->packages
-                            (list "python-hy" "podman" "podman-compose"))))
+                            (list "python-hy"))))
    (simple-service 'backup-file-service
                    arch-files-service-type
                    (list
