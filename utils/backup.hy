@@ -9,19 +9,6 @@
 (parser.add_argument "group" :type str)
 (setv args (parser.parse_args))
 
-(defn backup-mastfox []
-  (os.chdir "/root/mastodon")
-  (let [now (datetime.now)
-        now-str (now.isoformat)
-        backup-file-name (+ "mstd-backup-" now-str ".dump")]
-    (subprocess.run f"docker compose exec db pg_dumpall -U postgres > {backup-file-name}"
-                    :shell True
-                    :check True)
-    (subprocess.run f"rclone copy ./{backup-file-name} backup:/fox-echo -c"
-                    :shell True
-                    :check True)
-    (os.remove backup-file-name)))
-
 (defn set-restic-env []
   (let [cfg (ConfigParser)
         _ (cfg.read "/root/.config/secret.ini")]
@@ -46,7 +33,8 @@
                   "--tag" repo-name]))
       (print f"!!! 快照目录不存在: {ds}")))
 
-(defn backup-stdin [stdin-cmd host tag repo-name]
+(defn backup-stdin [ds host repo-name stdin-cmd]
+  (os.chdir ds)
   (print f">>> 正在备份从 stdin 备份： {stdin-cmd}")
   (run-cmd (+ ["/root/.guix-arch/profile/bin/restic" "backup" "--stdin"
                "--host" host
@@ -70,7 +58,13 @@
       (backup-generic ds "basefox" (cut i 6 (len i)))))
   (print ">>> 备份任务完成。"))
 
-(when (= args.group "mastfox") (backup-mastfox))
+(defn backup-mastfox []
+  (backup-stdin "/root/mastodon" "mastfox" "mastodon-backup"
+                ["docker compose exec db pg_dumpall -U postgres"]))
+
+(when (= args.group "mastfox")
+  (set-restic-env)
+  (backup-mastfox))
 (when (= args.group "basefox")
   (set-restic-env)
   (backup-basefox))
