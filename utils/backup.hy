@@ -36,7 +36,7 @@
 (defn backup-stdin [ds host repo-name stdin-cmd]
   (os.chdir ds)
   (print f">>> 正在备份从 stdin 备份： {stdin-cmd}")
-  (run-cmd (+ ["/root/.guix-arch/profile/bin/restic" "backup" "--stdin"
+  (run-cmd (+ ["/root/.guix-arch/profile/bin/restic" "backup"
                "--host" host
                "--tag" repo-name
                "--stdin-from-command" "--"]
@@ -60,7 +60,7 @@
 
 (defn backup-mastfox []
   (backup-stdin "/root/mastodon" "mastfox" "mastodon-backup"
-                ["sh" "-c" "/usr/bin/docker-compose exec db pg_dumpall -U postgres"]))
+                ["sh" "-c" "/usr/bin/docker-compose exec -T db pg_dumpall -U postgres"]))
 
 (when (= args.group "mastfox")
   (set-restic-env)
