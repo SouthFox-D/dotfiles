@@ -82,7 +82,7 @@
 
   (os.chdir "/home/southfox/vaultwarden")
   (run-cmd ["sqlite3" "vw-data/db.sqlite3" ".backup 'vw-data/backup.sqlite'"])
-  (backup-generic "/home/southfox/readeck" "pifox" "vaultwarden-backup")
+  (backup-generic "/home/southfox/vaultwarden" "pifox" "vaultwarden-backup")
   (os.remove "vw-data/backup.sqlite"))
 
 (set-restic-env)
