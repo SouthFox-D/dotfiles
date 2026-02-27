@@ -60,7 +60,7 @@
 
 (defn backup-mastfox []
   (backup-stdin "/root/mastodon" "mastfox" "mastodon-backup"
-                ["/usr/bin/docker-compose exec db pg_dumpall -U postgres"]))
+                ["sh" "-c" "/usr/bin/docker-compose exec db pg_dumpall -U postgres"]))
 
 (when (= args.group "mastfox")
   (set-restic-env)
