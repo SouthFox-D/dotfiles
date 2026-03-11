@@ -7,6 +7,3 @@ services:
       - ./data:/readeck
     environment:
       - READECK_SERVER_BASE_URL=https://readit.southfox.gay
-      - HTTP_PROXY=http://host.containers.internal:10809
-      - HTTPS_PROXY=http://host.containers.internal:10809
-      - NO_PROXY=localhost,127.0.0.1

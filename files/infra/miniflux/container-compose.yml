@@ -12,9 +12,6 @@ services:
       - BATCH_SIZE=5
       - HTTP_CLIENT_TIMEOUT=60
       - BASE_URL=https://rss.southfox.gay
-      - HTTP_PROXY=http://host.containers.internal:10809
-      - HTTPS_PROXY=http://host.containers.internal:10809
-      - NO_PROXY=localhost,127.0.0.1,db,rsshub
   db:
     image: docker.io/library/postgres:18
     environment:
@@ -38,7 +35,6 @@ services:
       NODE_ENV: production
       PORT: 80
       CACHE_TYPE: memory
-      PROXY_URI: 'http://host.containers.internal:10809'
       PUPPETEER_WS_ENDPOINT: 'ws://browserless:3000'
       PUPPETEER_REAL_BROWSER_SERVICE: 'http://real-browser:3000'
     depends_on:
