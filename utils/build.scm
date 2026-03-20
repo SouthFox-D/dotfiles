@@ -8,6 +8,9 @@
              (ice-9 ftw)
              (srfi srfi-1))
 
+(let ((module-dir (string-append (getcwd) "/modules")))
+  (set! %load-path (cons module-dir %load-path)))
+
 (define fox-packages
   (fold-packages
    (lambda (pkg lst)
