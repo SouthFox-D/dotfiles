@@ -10,11 +10,11 @@
    (inherit eww)
    (name "eww-edge")
    (version "edge")
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/elkowar/eww")
-               (commit "865cf631d5bbb5f9fccc99b3f4cc80b9eeada18c")))
-         (sha256
-          (base32 "185kgp0psi3an4x46kh45klgm388vk743wsn9agzfzrcadf7dgbw"))))))
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/elkowar/eww")
+           (commit "865cf631d5bbb5f9fccc99b3f4cc80b9eeada18c")))
+     (sha256
+      (base32 "185kgp0psi3an4x46kh45klgm388vk743wsn9agzfzrcadf7dgbw"))))))
