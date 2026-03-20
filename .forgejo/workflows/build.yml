@@ -20,10 +20,6 @@ jobs:
 
     steps:
     - uses: https://git.southfox.me/actions/checkout@v2
-    - uses: https://git.southfox.me/actions/guix-shell@master
-      with:
-        manifest: ''
-        packages: 'guix'
     - name: Build
       run: |
         /var/guix/profiles/per-user/root/current-guix/bin/guix repl utils/build.scm
