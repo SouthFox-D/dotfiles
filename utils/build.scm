@@ -1,7 +1,12 @@
-(use-modules (guix discovery)
-             (gnu packages)
+(use-modules (guix store)
              (guix packages)
-             (ice-9 popen))
+             (guix derivations)
+             (guix discovery)
+             (guix status)
+             (guix ui)
+             (gnu packages)
+             (ice-9 ftw)
+             (srfi srfi-1))
 
 (define fox-packages
   (fold-packages
@@ -12,11 +17,14 @@
    '()
    (scheme-modules "modules")))
 
-(define (build-command package)
-  (pk (string-join `("guix" "build" "-L" "modules" ,(package-name package)) " ")))
+(define (run-build)
+  (with-store
+   %store
+   (build-derivations
+    %store
+    (map (lambda (p)
+           (pk 'package p)
+           (run-with-store %store (package->derivation p)))
+         fox-packages))))
 
-(map (lambda (package)
-       (let ((port (open-output-pipe (build-command package))))
-         (if (not (eqv? 0 (status:exit-val (close-pipe port))))
-             (error "Something wrong"))))
-     fox-packages)
+(run-build)

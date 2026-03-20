@@ -26,4 +26,4 @@ jobs:
         packages: 'guix'
     - name: Build
       run: |
-        guix repl -L ./modules utils/build.scm
+        /var/guix/profiles/per-user/root/current-guix/bin/guix repl utils/build.scm
