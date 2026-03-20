@@ -7,6 +7,7 @@
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages glib)
+  #:use-module (guix package wm)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu))
 
@@ -133,3 +134,17 @@ pid: 0x9338, 0xd979, 0xc652, 0xa959, 0x0579 ")
     "Chinese-specific configuration to improve your favorite DNS server.
 Best partner for chnroutes. ")
    (license license:wtfpl2)))
+
+(define-public eww-edge
+  (package
+   (inherit eww)
+   (name "eww-edge")
+   (version "edge")
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/elkowar/eww")
+           (commit "865cf631d5bbb5f9fccc99b3f4cc80b9eeada18c")))
+     (sha256
+      (base32 "185kgp0psi3an4x46kh45klgm388vk743wsn9agzfzrcadf7dgbw"))))))
