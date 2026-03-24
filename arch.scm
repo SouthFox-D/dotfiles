@@ -210,7 +210,13 @@
                                                   "--user=nobody" "--cache=/tank/guix-publish"
                                                   "--port=18007" "--ttl=1m" "--cache-bypass-threshold=500M")))
                                   (stop #~(make-kill-destructor))
-                                  (auto-start? #t)))))
+                                  (auto-start? #t))))
+           (simple-service 'babashka-file-service
+                           arch-files-service-type
+                           (list
+                            `("usr/bin/bb" ,(file-append babashka-bin "/bin/bb"))
+                            `("usr/bin/register-site" ,(local-file "files/infra/register-site.bb" #:recursive? #t))
+                            `("etc/sudoers.d/register-site" ,(plain-file "sudoers-register-site" "ALL ALL=(ALL) NOPASSWD: /usr/bin/register-site")))))
           (infra-backup-services)))
         ((equal? "mastfox" (gethostname))
          (append
