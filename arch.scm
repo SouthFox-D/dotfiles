@@ -215,8 +215,15 @@
                            arch-files-service-type
                            (list
                             `("usr/bin/bb" ,(file-append babashka-bin "/bin/bb"))
-                            `("usr/bin/register-site" ,(local-file "files/infra/register-site.bb" #:recursive? #t))
-                            `("etc/sudoers.d/register-site" ,(plain-file "sudoers-register-site" "ALL ALL=(ALL) NOPASSWD: /usr/bin/register-site")))))
+                            `("usr/bin/register-site" ,(local-file "files/infra/register-site.bb" #:recursive? #t))))
+           (simple-service 'sudoers-file-ensure arch-sync-service-type
+                           #~(begin
+                               (let ((sudo-file "/etc/sudoers.d/register-site"))
+                                 (with-output-to-file sudo-file
+                                   (lambda ()
+                                     (display "ALL ALL=(ALL) NOPASSWD: /usr/bin/register-site")))
+                                 (chmod sudo-file #o440)
+                                 (chown sudo-file 0 0)))))
           (infra-backup-services)))
         ((equal? "mastfox" (gethostname))
          (append
