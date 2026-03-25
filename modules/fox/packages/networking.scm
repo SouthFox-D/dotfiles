@@ -77,7 +77,7 @@ network micro-segmentation and security monitoring.")
 (define-public cloudflared
   (package
     (name "cloudflared")
-    (version "2025.11.1")
+    (version "2026.3.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -89,7 +89,7 @@ network micro-segmentation and security monitoring.")
               ;; (snippet '(delete-file-recursively "vendor"))
               (sha256
                (base32
-                "1lq6gf1xb2xr7rdi543k2z2csc2364jl5psj3sd33bvwd3147jis"))))
+                "1j71qzxg50kn2hnxrfgny9n6clm45sg9pz1y96z50w48jxjvlrx0"))))
     (build-system go-build-system)
     (arguments
      (list #:go go-1.24
