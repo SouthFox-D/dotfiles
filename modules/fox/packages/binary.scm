@@ -16,7 +16,7 @@
 (define-public zellij-bin
   (package
    (name "zellij-bin")
-   (version "0.43.1")
+   (version "0.44.0")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -29,9 +29,9 @@
                   "-unknown-linux-musl.tar.gz"))
             (sha256
              (base32 (cond ((target-aarch64?)
-                            "0rdi60lz1zmhg76xg874hipnc8y8bpwisb8nav8n4b0wyvailcij")
+                            "0b5vflc07psq2pjhqr1dr50lsbpdqwsn390b0qlkahab8gpysq6x")
                            ((target-x86-64?)
-                            "0nnp41q21n2mfbkvj4qmi1p0p4jdkv9arnasz0z2jn2mxzprh7al")
+                            "1cxd8xw5kssknyrd3l4znvb4sm1jvaj8qbl8rkb3mhcfr581v63y")
                            (else ""))))))
    (build-system copy-build-system)
    (arguments
