@@ -315,7 +315,6 @@
                                (uri (string-append "/"))
                                (body '("set_real_ip_from 0.0.0.0/0;"
                                        "real_ip_header X-Forwarded-For;"
-                                       "add_header Content-Security-Policy \"script-src 'self' 'unsafe-eval' https://giscus.app https://foxsay.southfox.me;\";"
                                        "root /var/www/blog;"))))))
                            (nginx-server-configuration
                             (listen '("80"))
