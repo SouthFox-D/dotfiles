@@ -11,6 +11,7 @@ services:
       - MEDIA_PROXY_MODE=all
       - HTTP_CLIENT_TIMEOUT=60
       - BASE_URL=https://rss.southfox.gay
+      - FETCHER_ALLOW_PRIVATE_NETWORKS=1
   db:
     image: docker.io/library/postgres:18
     environment:
