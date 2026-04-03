@@ -210,7 +210,7 @@
                                               (string-append #$dnsmasq "/sbin")))
                                  (python-path (map (lambda (i)
                                                      (string-append i "/lib/python3.11/site-packages"))
-                                                   (list #$(this-package-input "python-dbus-python")
+                                                   (list #$(this-package-input "python-dbus")
                                                          #$(this-package-input "python-gbinder")
                                                          #$(this-package-input "python-pygobject")
                                                          #$(this-package-input "python-pyclip")))))
@@ -233,7 +233,7 @@
           kmod
           lxc
           python
-          python-dbus-python
+          python-dbus
           python-gbinder
           python-pyclip
           python-pygobject
