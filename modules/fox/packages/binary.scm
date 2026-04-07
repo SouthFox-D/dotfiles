@@ -47,7 +47,7 @@
 (define-public hugo-bin
   (package
    (name "hugo-bin")
-   (version "0.157.0")
+   (version "0.160.0")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -55,7 +55,7 @@
                   version "/hugo_extended_" version "_linux-amd64.tar.gz"))
             (sha256
              (base32
-              "14i4h969zszfb718ci0wyfzrj0k4sr7h4dbh22cfwj3ackjdybsv"))))
+              "0zw3dzyygs0yhh9d3xi37xc6k9w0qdqbq3fcjk4dvlkkqwlzh94z"))))
    (build-system copy-build-system)
    (arguments
     (list #:install-plan #~'(("hugo" "bin/"))
