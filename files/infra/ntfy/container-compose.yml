@@ -1,6 +1,6 @@
 services:
   ntfy:
-    image: docker.io/binwiederhier/ntfy:2.21.0
+    image: docker.io/binwiederhier/ntfy:2.22.0
     container_name: ntfy
     command:
       - serve
