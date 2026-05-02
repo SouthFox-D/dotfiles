@@ -40,7 +40,7 @@ the game on a controller - without inconvenience.")
 (define-public immersion
   (package
    (name "Immersion")
-   (version "1.4.52")
+   (version "1.4.53")
    (source (origin
             (method git-fetch)
             (uri (git-reference
