@@ -1,5 +1,9 @@
 (defcfg
-  input  (device-file "/dev/input/by-id/usb-RDR_Crush_80-event-kbd")
+  input  (device-file
+           {%(cond
+              (work-machine? "\"/dev/input/by-id/usb-RDR_Crush_80-event-kbd\"")
+              (else "\"/dev/input/by-path/platform-i8042-serio-0-event-kbd\""))%}
+         )
   output (uinput-sink "My KMonad output")
 
   fallthrough true

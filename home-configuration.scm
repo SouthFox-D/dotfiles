@@ -127,7 +127,7 @@
                       ;; waybar
                       (".config/waybar/config.jsonc" ,(local-file "files/waybar/config.jsonc"))
                       (".config/waybar/style.css" ,(local-file "files/waybar/style.css"))
-                      (".config/kmonad/config.kbd" ,(local-file "files/kmonad.kbd"))
+                      (".config/kmonad/config.kbd" ,(eval-file "files/kmonad.kbd"))
                       )
                     (if deck-machine?
                         `(("BN/World of Warcraft/_retail_/Interface/AddOns"
