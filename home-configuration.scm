@@ -49,11 +49,6 @@
                        (auto-start? #t))
                       shepherds))))))
 
-(define pc-group?
-  (and touchable-machine?
-       (not deck-machine?)
-       (not pi-machine?)))
-
 (home-environment
  (packages (specifications->packages
             (append
@@ -132,6 +127,7 @@
                       ;; waybar
                       (".config/waybar/config.jsonc" ,(local-file "files/waybar/config.jsonc"))
                       (".config/waybar/style.css" ,(local-file "files/waybar/style.css"))
+                      (".config/kmonad/config.kbd" ,(local-file "files/kmonad.kbd"))
                       )
                     (if deck-machine?
                         `(("BN/World of Warcraft/_retail_/Interface/AddOns"

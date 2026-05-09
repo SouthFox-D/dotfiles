@@ -14,3 +14,9 @@
 
 (define pi-machine?
   (equal? "pifox" (gethostname)))
+
+(define pc-group?
+  (and touchable-machine?
+       (not deck-machine?)
+       (not pi-machine?)))
+

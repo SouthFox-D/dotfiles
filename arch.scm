@@ -107,6 +107,9 @@
    (append
     (if den-machine?
         (list "fprintd")
+        '())
+    (if pc-group?
+        (list "kmonad")
         '()))
    ))
 
@@ -171,6 +174,26 @@
 (define (arch-services)
   (cond (touchable-machine?
          (append
+          (if pc-group?
+              (list
+               (simple-service 'uinput-group-setup arch-sync-service-type
+                               #~(begin
+                                   (define (group-exists? group)
+                                     (catch 'system-error
+                                       (lambda () (if (getgrnam group) #t #f))
+                                       (lambda (key . args) #f)))
+                                   (unless (group-exists? "uinput")
+                                     (system* "groupadd" "-r" "uinput"))
+                                   (let ((user #$(getenv "SUDO_USER")))
+                                     (when user
+                                       (system* "usermod" "-aG" "input" user)
+                                       (system* "usermod" "-aG" "uinput" user)))))
+               (simple-service 'uinput-udev-rules arch-files-service-type
+                               (list
+                                `("etc/udev/rules.d/99-uinput.rules"
+                                  ,(plain-file "99-uinput.rules"
+                                               "KERNEL==\"uinput\", GROUP=\"uinput\", MODE=\"0660\", OPTIONS+=\"static_node=uinput\"")))))
+              '())
           (list
            (service
             arch-account-deploy-service-type
