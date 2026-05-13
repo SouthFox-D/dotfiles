@@ -17,6 +17,7 @@
              (fox packages misc)
              (fox packages binary)
              (fox packages wow-addons)
+             (fox packages python-zyx)
              (fox services))
 
 (load "common.scm")
@@ -70,7 +71,9 @@
                    "v2rayn-bin"
                    "yay-bin"
                    "rimerc-zrm"
-                   "haunt")
+                   "haunt"
+                   "python-brotab"
+                   )
                  '())
              (if (and (not work-machine?)
                       pc-group?)
@@ -128,6 +131,7 @@
                       (".config/waybar/config.jsonc" ,(local-file "files/waybar/config.jsonc"))
                       (".config/waybar/style.css" ,(local-file "files/waybar/style.css"))
                       (".config/kmonad/config.kbd" ,(eval-file "files/kmonad.kbd"))
+                      (".mozilla/native-messaging-hosts/brotab_mediator.json" ,(eval-file "files/brotab_mediator.json"))
                       )
                     (if deck-machine?
                         `(("BN/World of Warcraft/_retail_/Interface/AddOns"
