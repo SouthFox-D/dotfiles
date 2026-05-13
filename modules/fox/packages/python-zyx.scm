@@ -22,7 +22,7 @@
 (define-public anki-bin
   (package
    (name "anki-bin")
-   (version "25.9.2")
+   (version "25.9.4")
    (source
     (origin
      (method url-fetch)
@@ -30,7 +30,7 @@
                          version
                          "-py3-none-any.whl"))
      (sha256
-      (base32 "0sgxicm4kqpvqa5ahzh51gzyr7hz246v8ymv8xziwbfnsspcfdls"))))
+      (base32 "0pq7cada1yz2g17czmaxw5h3vskw0nn4ya1551fcw12l9p2z39vd"))))
    (inputs
     `(("anki"
        ,(origin
@@ -39,7 +39,7 @@
                              version
                              "-cp39-abi3-manylinux_2_36_x86_64.whl"))
          (sha256
-          (base32 "09ib48sbfchyymspwhkzkwqi5f4s7847v72vjmbmxa1n1q9r9pwd"))))))
+          (base32 "047crh6mvcgylzm5x8q7g3a1zjh5hdxv6ksvlymnqnvfvcvwvq08"))))))
    (build-system copy-build-system)
    (arguments
     (list
