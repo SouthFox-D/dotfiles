@@ -2,9 +2,12 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix download)
+  #:use-module (guix git-download)
   #:use-module (guix gexp)
   #:use-module (guix utils)
   #:use-module (gnu packages)
+  #:use-module (gnu packages check)
+  #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages python-build)
@@ -12,7 +15,9 @@
   #:use-module (gnu packages protobuf)
   #:use-module (gnu packages qt)
   #:use-module (gnu packages nss)
-  #:use-module (guix build-system copy))
+  #:use-module (guix build-system copy)
+  #:use-module (guix build-system python)
+  )
 
 (define-public anki-bin
   (package
@@ -150,3 +155,36 @@
        #~(modify-phases #$phases
            (replace 'install-sitecustomize.py
                     #$(customize-site version))))))))
+
+(define-public python-brotab
+  (package
+   (name "python-brotab")
+   (version "bbe40e3fad1dcc7755f4e080c1e40d9b837ccc9d")
+   (source (origin
+            (method git-fetch)
+            (uri (git-reference
+                  (url "https://git.southfox.me/southfox/brotab")
+                  (commit version)))
+            (sha256
+             (base32
+              "02dls2cj2aghsmlgql55p2lb6ayvw556h8l2qwyq6jdb9ap83v9p"))))
+   (arguments
+    (list
+     #:phases
+     #~(modify-phases %standard-phases
+                      (add-after 'unpack 'relax-requirements
+                                 (lambda _
+                                   (substitute* "requirements/base.txt"
+                                                (("[<>=]+[^ \n\r]*") ""))))
+                      (replace 'check
+                               (lambda* (#:key tests? #:allow-other-keys)
+                                 (when tests?
+                                   (invoke "python" "-m" "pytest" "-vv")))))))
+   (build-system python-build-system)
+   (propagated-inputs
+    (list python-flask python-psutil))
+   (native-inputs (list python-pytest))
+   (home-page "https://github.com/balta2ar/brotab")
+   (synopsis "Control your browser's tabs from the command line")
+   (description "Control your browser's tabs from the terminal.")
+   (license license:expat)))
