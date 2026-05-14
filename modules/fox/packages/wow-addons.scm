@@ -42,18 +42,19 @@ the game on a controller - without inconvenience.")
    (name "Immersion")
    (version "1.4.53")
    (source (origin
-            (method git-fetch)
-            (uri (git-reference
-                  (url "https://github.com/seblindfors/Immersion.git")
-                  (commit version)))
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/seblindfors/Immersion/releases/download/"
+                  version "/Immersion-" version ".zip"))
             (sha256
              (base32
-              "14wgx9aazdhv6mji6s50zadpmcr028da3k0ai71pcrlxf4hv2596"))))
+              "0lsx86w77yqra4qhkj3qkgjfcg7pifdkjs7kqb3aw85yahjjinp7"))))
    (build-system copy-build-system)
    (arguments
     (list
      #:install-plan
      #~'(("." "Immersion"))))
+   (native-inputs (list unzip))
    (synopsis "Immersive questing addon for World of Warcraft.")
    (description "Immersive questing addon for World of Warcraft.")
    (home-page "https://github.com/seblindfors/Immersion")
