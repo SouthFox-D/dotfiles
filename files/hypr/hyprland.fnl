@@ -124,16 +124,24 @@
 
 (local mainMod "SUPER")
 
-(hl.bind (.. mainMod " + B") (hl.dsp.exec_cmd "emacsclient -n --eval '(my/fox-run-launcher \"brotab-picker\")'"))
+(fn bind-elisp [key elisp-expr launcher?]
+  (let [final-expr (if launcher?
+                       (string.format "(my/fox-run-launcher \"%s\")" elisp-expr)
+                       elisp-expr)
+        sh-cmd (string.format "emacsclient -n --eval '%s'" final-expr)
+        binding (string.format "%s + %s" mainMod key)]
+    (hl.bind binding (hl.dsp.exec_cmd sh-cmd))))
+(bind-elisp "B" "brotab-picker" true)
+(bind-elisp "C" "my/org-roam-capture" true)
+(bind-elisp "V" "clipboard-picker" true)
+(bind-elisp "P" "(my/fox-pick-picker)")
+
 (hl.bind (.. mainMod " + N") (hl.dsp.exec_cmd nyxt))
 (hl.bind (.. mainMod " + T") (hl.dsp.exec_cmd terminal))
 (hl.bind (.. mainMod " + SHIFT + K") (hl.dsp.window.close))
 (hl.bind (.. mainMod " + DELETE") (hl.dsp.exit))
 (hl.bind (.. mainMod " + E") (hl.dsp.exec_cmd "emacsclient -nc"))
 (hl.bind (.. mainMod " + F") (hl.dsp.window.float {:action "toggle"}))
-(hl.bind (.. mainMod " + V") (hl.dsp.exec_cmd "emacsclient -n --eval '(my/fox-run-launcher \"clipboard-picker\")'"))
-(hl.bind (.. mainMod " + C") (hl.dsp.exec_cmd "emacsclient -n --eval '(my/fox-run-launcher \"my/org-roam-capture\")'"))
-(hl.bind (.. mainMod " + P") (hl.dsp.exec_cmd "emacsclient -n --eval '(my/fox-pick-picker)'"))
 (hl.bind (.. mainMod " + L") (hl.dsp.exec_cmd "hyprlock"))
 (hl.bind (.. mainMod " + R") (hl.dsp.exec_cmd menu))
 (hl.bind "Print" (hl.dsp.exec_cmd "grim -g \"$(slurp -d)\" - | wl-copy"))
