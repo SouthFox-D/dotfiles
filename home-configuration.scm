@@ -55,6 +55,7 @@
             (append
              (list
               "atuin-bin"
+              "fennel"
               "fzf"
               "glibc-locales"
               "zellij-bin"
@@ -109,9 +110,9 @@
                 `((".config/zellij/config.kdl" ,(eval-file "files/zellij.kdl"))
                   (".local/bin/flk" ,(local-file "files/bin/flk.sh" #:recursive? #t)))
                 (if pc-group?
-                    `((".config/hypr/hyprland.conf" ,(eval-file "files/hyprland.conf"))
-                      (".config/hypr/hyprlock.conf" ,(eval-file "files/hyprlock.conf"))
-                      (".config/hypr/hyprpaper.conf" ,(local-file "files/hyprpaper.conf"))
+                    `((".config/hypr/hyprland.lua" ,(fennel-compile (eval-file "files/hypr/hyprland.fnl")))
+                      (".config/hypr/hyprlock.conf" ,(eval-file "files/hypr/hyprlock.conf"))
+                      (".config/hypr/hyprpaper.conf" ,(local-file "files/hypr/hyprpaper.conf"))
                       (".config/nyxt/config.lisp" ,(local-file "files/nyxt.lisp"))
                       (".config/kitty/kitty.conf" ,(local-file "files/kitty.conf"))
                       ;; bin
