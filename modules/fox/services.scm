@@ -6,6 +6,7 @@
   #:use-module (guix gexp)
   #:use-module (guix utils)
   #:use-module (gnu packages)
+  #:use-module (gnu packages lua)
   #:use-module (gnu packages emacs)
   #:use-module (gnu home services)
   #:use-module (gnu home services shepherd)
@@ -99,16 +100,15 @@
               (eval-template-file file-path)))
 
 (define (fennel-compile pfile)
-  (let* ((fnl-content (plain-file-content pfile))
-         (pname (plain-file-name pfile))
-         (commands '(("fennel" "--compile" "-"))))
-    (receive (output-port input-port pids) (pipeline commands)
-      (display fnl-content input-port)
-      (close-port input-port)
-      (let ((lua-content (get-string-all output-port)))
-        (close-port output-port)
-        (let* ((pid (car pids))
-               (status (cdr (waitpid pid))))
-          (if (zero? (status:exit-val status))
-              (plain-file (string-append pname ".lua") lua-content)
-              (error "Fennel compile error" status)))))))
+  (let* ((pname (plain-file-name pfile))
+         (lua-name (string-append pname ".lua")))
+    (computed-file
+     lua-name
+     (with-imported-modules '((guix build utils))
+       #~(begin
+           (use-modules (guix build utils))
+           (with-output-to-file #$output
+             (lambda ()
+               (invoke #$(file-append fennel "/bin/fennel")
+                       "--compile"
+                       #$pfile))))))))
