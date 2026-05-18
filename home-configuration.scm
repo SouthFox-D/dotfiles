@@ -127,7 +127,8 @@
                       (".config/fcitx5/conf/keyboard.conf" ,(local-file "files/fcitx5/conf/keyboard.conf"))
                       (".config/fcitx5/conf/notifications.conf" ,(local-file "files/fcitx5/conf/notifications.conf"))
                       ;; anki
-                      (".local/share/Anki2/addons21/dummp_tts/__init__.py" ,(local-file "files/anki/dummy_tts.py"))
+                      (".local/share/Anki2/addons21/my_tts/__init__.py" ,(plain-file "tts_init.py" "import hy\nfrom . import tts"))
+                      (".local/share/Anki2/addons21/my_tts/tts.hy" ,(local-file "files/anki/tts.hy"))
                       ;; waybar
                       (".config/waybar/config.jsonc" ,(local-file "files/waybar/config.jsonc"))
                       (".config/waybar/style.css" ,(local-file "files/waybar/style.css"))
