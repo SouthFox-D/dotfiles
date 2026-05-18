@@ -69,6 +69,7 @@
                                      `("PYTHONPATH" prefix ,python-path))))) )))
    (propagated-inputs
     (list python
+          python-hy
           python-pyqt-6
           python-pyqt6-sip
           python-beautifulsoup4
