@@ -6,7 +6,7 @@
 (defn run-cmd [cmd [user "root"] [check True]]
   (print user "--" "Run cmd: " cmd)
   (when (!= user "root")
-    (subprocess.run f"sudo -u {user} sh -c \"{cmd}\"" :shell True :check check)
+    (subprocess.run f"sudo -i -u {user} sh -c \"{cmd}\"" :shell True :check check)
     (return))
   (subprocess.run cmd :shell True :check check))
 
