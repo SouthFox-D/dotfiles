@@ -440,7 +440,7 @@ precious backup space.
 (define-public atuin-bin
   (package
    (name "atuin-bin")
-   (version "v18.13.5")
+   (version "v18.16.1")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -452,9 +452,9 @@ precious backup space.
                   "-unknown-linux-musl.tar.gz"))
             (sha256
              (base32 (cond ((target-aarch64?)
-                            "0sn1l1b07sp60giwisf4rpdl49wzyr10ibpibg7hyb9xxxlb1k37")
+                            "0drdkixaciq4khjrx0fghdy2big4fq8afy082qxgw2placaxqiaj")
                            ((target-x86-64?)
-                            "0f5yky6fw1rcd26872mz081yagzx6s29s2pqzh7jmmd448kdlf59"))))))
+                            "02n7m8877bsh0ibjcgmxbyr7k17sfc695m4acl8jyv8jmgx1dvmf"))))))
    (build-system copy-build-system)
    (arguments
     (list
