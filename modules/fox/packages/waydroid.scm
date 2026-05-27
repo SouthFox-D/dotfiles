@@ -154,7 +154,7 @@
                                              (lambda* _
                                                (invoke "python" "setup.py" "build_ext"
                                                        "--inplace"))))))
-   (native-inputs (list python-cython-0 pkg-config))
+   (native-inputs (list python-cython-0 pkg-config python-setuptools))
    (inputs (list glib libgbinder libglibutil))
    (home-page "https://github.com/erfanoabdi/gbinder-python")
    (synopsis "Python bindings for libgbinder")
