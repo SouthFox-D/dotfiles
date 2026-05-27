@@ -343,7 +343,7 @@ Pre-compiled.")
 (define-public maddy-bin
   (package
    (name "maddy-bin")
-   (version "0.9.3")
+   (version "0.9.5")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -351,7 +351,7 @@ Pre-compiled.")
                   version "/maddy-" version "-x86_64-linux-musl.tar.zst"))
             (sha256
              (base32
-              "1nvwi0g4kp8r7qcph5sj52fkl55a9mbwxg9gq7rmpgzsbp75qai5"))))
+              "1qnmj40bvqh6rr7azb0b9d45w0ni3krr49xv0jwx1jixqkzv6p36"))))
    (build-system copy-build-system)
    (arguments
     (list
