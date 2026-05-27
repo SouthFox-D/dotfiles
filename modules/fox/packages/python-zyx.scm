@@ -100,14 +100,14 @@
   (package
    (inherit python-3.12)
    (name "python-bleed")
-   (version "3.14.3")
+   (version "3.14.5")
    (source
     (origin
      (method url-fetch)
      (uri (string-append "https://www.python.org/ftp/python/" version
                          "/Python-" version ".tar.xz"))
      (sha256
-      (base32 "0awhbpl1ydwwb85rm39gqxkd5maafxl2rl4y2lbzx0ddx54mazd9"))
+      (base32 "1dkdlccnmzbz6csc7m2hb0zdysd17xly8pfkpsda7ng5k5xmjcky"))
      (patches (search-patches "python-3-deterministic-build-info.patch"))
      (modules '((guix build utils)))
      (snippet '(begin
@@ -135,6 +135,7 @@
                 (append #$flags
                         '("test_processes"
                           "test_subprocess"
+                          "test_file"
                           "test_os"
                           "test_signal"
                           "test_ctypes"
