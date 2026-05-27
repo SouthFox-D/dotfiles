@@ -184,7 +184,7 @@
    (build-system python-build-system)
    (propagated-inputs
     (list python-flask python-psutil))
-   (native-inputs (list python-pytest))
+   (native-inputs (list python-pytest python-setuptools))
    (home-page "https://github.com/balta2ar/brotab")
    (synopsis "Control your browser's tabs from the command line")
    (description "Control your browser's tabs from the terminal.")
