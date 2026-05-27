@@ -124,7 +124,15 @@ internet.")
               "1is597pai8kk91f9p5inxylw7ln47wkdrj5yiwmrsjvp8kx8np20"))))
    (build-system copy-build-system)
    (arguments
-    (list #:install-plan #~'(("./" "opt/v2rayn-bin"))))
+    (list
+     #:install-plan
+     #~'(("./" "opt/v2rayn-bin"))
+     #:phases
+     #~(modify-phases
+        %standard-phases
+        (add-after 'unpack 'patch-bin
+                   (lambda* (#:key outputs #:allow-other-keys)
+                     (chmod "v2rayN" #o755))))))
    (supported-systems '("x86_64-linux"))
    (native-inputs (list unzip))
    (home-page "https://github.com/2dust/v2rayN")
