@@ -1,6 +1,6 @@
 (hl.monitor {
  :output "eDP-1"
- :mode "{%(if den-machine? "preferred" "2736x1824")%}"
+ :mode "preferred"
  :position "auto"
  :scale "{%(if den-machine? "auto" "1.5")%}"
  :transform {%(if den-machine? "3" "0")%}
