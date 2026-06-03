@@ -536,6 +536,8 @@
                           (shepherd-service
                            (documentation "Start sing-box daemon")
                            (provision '(sing-box))
+                           (respawn-limit ''(5 . 60))
+                           (respawn-delay 10)
                            (start #~(make-forkexec-constructor
                                      (list #$(file-append sing-box-bin "/bin/sing-box")
                                            "run" "-C" "/home/drift-bottle/sing-box/conf")))
