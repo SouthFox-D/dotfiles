@@ -1,6 +1,6 @@
 services:
   readeck:
-    image: docker.io/searxng/searxng:2026.4.1-bab3879cb
+    image: docker.io/searxng/searxng:2026.6.7-86903a2c6
     ports:
       - "127.0.0.1:8086:8080"
     volumes:
