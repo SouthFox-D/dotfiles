@@ -21,7 +21,7 @@ services:
     extra_hosts:
       - "auth.southfox.me:host-gateway"
   runner:
-    image: code.forgejo.org/forgejo/runner:12.6.3
+    image: code.forgejo.org/forgejo/runner:12.10.2
     restart: always
     user: root
     environment:
