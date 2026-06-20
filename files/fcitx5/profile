@@ -8,7 +8,7 @@ DefaultIM=rime
 
 [Groups/0/Items/0]
 # Name
-Name=keyboard-us
+Name=keyboard-eu
 # Layout
 Layout=
 
@@ -20,4 +20,3 @@ Layout=
 
 [GroupOrder]
 0=Default
-
