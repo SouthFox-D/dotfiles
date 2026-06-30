@@ -40,7 +40,7 @@ the game on a controller - without inconvenience.")
 (define-public immersion
   (package
    (name "Immersion")
-   (version "1.4.54")
+   (version "1.4.56")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -48,7 +48,7 @@ the game on a controller - without inconvenience.")
                   version "/Immersion-" version ".zip"))
             (sha256
              (base32
-              "0cys68bz1i04zp1lr7hjslndsqbam7zmksbw11nzfgmp3lk028ix"))))
+              "00iyhq84ixnivgkm2kzg5z02wygihyjc47lvklrh23216d01zsw1"))))
    (build-system copy-build-system)
    (arguments
     (list
