@@ -11,7 +11,7 @@
   #:use-module (gnu packages bison)
   #:use-module (gnu packages check)
   #:use-module (gnu packages dns)
-  #:use-module (gnu packages flex)
+  #:use-module (gnu packages compiler-tools)
   #:use-module (gnu packages gawk)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
@@ -208,8 +208,13 @@
                                               (string-append #$lxc "/bin")
                                               (string-append #$wl-clipboard "/bin")
                                               (string-append #$dnsmasq "/sbin")))
-                                 (python-path (map (lambda (i)
-                                                     (string-append i "/lib/python3.11/site-packages"))
+                                 (py-ver #$(substring (package-version python) 0 4))
+                                 (site-dir (lambda (pkg)
+                                             (string-append pkg
+                                                            "/lib/python"
+                                                            py-ver
+                                                            "/site-packages")))
+                                 (python-path (map site-dir
                                                    (list #$(this-package-input "python-dbus")
                                                          #$(this-package-input "python-gbinder")
                                                          #$(this-package-input "python-pygobject")
@@ -330,8 +335,13 @@ interfaces).")
                               (string-append #$output "/bin/waydroid_script"))))
         (add-after 'install 'wrap
                    (lambda _
-                     (let* ((site-packages (map (lambda (i)
-                                                  (string-append i "/lib/python3.11/site-packages"))
+                     (let* ((py-ver #$(substring (package-version python) 0 4))
+                            (site-dir (lambda (pkg)
+                                        (string-append pkg
+                                                       "/lib/python"
+                                                       py-ver
+                                                       "/site-packages")))
+                            (site-packages (map site-dir
                                                 (list #$(this-package-input "python-tqdm")
                                                       #$(this-package-input "python-requests")
                                                       #$(this-package-input "python-inquirerpy")
