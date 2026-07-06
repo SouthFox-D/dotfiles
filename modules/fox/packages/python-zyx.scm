@@ -14,15 +14,25 @@
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages protobuf)
   #:use-module (gnu packages qt)
+  #:use-module (gnu packages video)
   #:use-module (gnu packages nss)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system python)
   )
 
+(define-public ffmpeg-6.1.6/patched
+  (package
+    (inherit ffmpeg-6.1.6)
+    (source
+     (origin
+       (inherit (package-source ffmpeg-6.1.6))
+       (patches (search-patches
+                 "ffmpeg-add-av_stream_get_first_dts-for-chromium.patch"))))))
+
 (define-public anki-bin
   (package
    (name "anki-bin")
-   (version "25.9.4")
+   (version "26.5")
    (source
     (origin
      (method url-fetch)
@@ -30,16 +40,16 @@
                          version
                          "-py3-none-any.whl"))
      (sha256
-      (base32 "0pq7cada1yz2g17czmaxw5h3vskw0nn4ya1551fcw12l9p2z39vd"))))
+      (base32 "1f7jqa7iif9gfpb48gz76sbnk58bg664g5lrfwanjxxwikxpvni0"))))
    (inputs
     `(("anki"
        ,(origin
          (method url-fetch)
-         (uri (string-append "https://files.pythonhosted.org/packages/cp39/a/anki/anki-"
+         (uri (string-append "https://files.pythonhosted.org/packages/cp310/a/anki/anki-"
                              version
-                             "-cp39-abi3-manylinux_2_36_x86_64.whl"))
+                             "-cp310-abi3-manylinux_2_35_x86_64.whl"))
          (sha256
-          (base32 "047crh6mvcgylzm5x8q7g3a1zjh5hdxv6ksvlymnqnvfvcvwvq08"))))))
+          (base32 "1pf8wi7wsdqa3jgcnjldzs67g5viw9w7lkzdd6b5d003f50agf9k"))))))
    (build-system copy-build-system)
    (arguments
     (list
@@ -49,26 +59,32 @@
         (delete 'validate-runpath)
         (replace 'install
                  (lambda* (#:key source inputs outputs #:allow-other-keys)
-                   (invoke "python3" "-m" "installer"
-                           (string-append "aqt-" #$version "-py3-none-any.whl")
-                           "--destdir" (assoc-ref outputs "out")
-                           "-p" "")
-                   (copy-file (assoc-ref inputs "anki")
-                              (string-append "anki-" #$version "-cp39-abi3-manylinux_2_36_x86_64.whl"))
-                   (invoke "python3" "-m" "installer"
-                           (string-append "anki-" #$version "-cp39-abi3-manylinux_2_36_x86_64.whl")
-                           "--destdir" (assoc-ref outputs "out")
-                           "-p" "")))
+                   (let* ((out (assoc-ref outputs "out"))
+                          (anki-input (assoc-ref inputs "anki"))
+                          (clean-anki-name (string-append "anki-" #$version "-cp310-abi3-manylinux_2_35_x86_64.whl")))
+                     (invoke "python3" "-m" "installer"
+                             (string-append "aqt-" #$version "-py3-none-any.whl")
+                             "--destdir" out
+                             "-p" "")
+                     (symlink anki-input clean-anki-name)
+                     (invoke "python3" "-m" "installer"
+                             clean-anki-name
+                             "--destdir" out
+                             "-p" ""))))
         (add-after 'install 'install-fixes
-                   (lambda _
-                     (let* ((python-path (list (getenv "GUIX_PYTHONPATH")
-                                               (string-append
-                                                #$output
-                                                "/lib/python3.11/site-packages"))))
+                   (lambda* (#:key inputs outputs #:allow-other-keys)
+                     (let* ((py-ver #$(substring (package-version python) 0 4))
+                            (packages-path (string-append #$output "/lib/python" py-ver "/site-packages"))
+                            (local-path (string-append #$output packages-path))
+                            (qtwebengine (assoc-ref inputs "qtwebengine"))
+                            (ffmpeg (assoc-ref inputs "ffmpeg")))
                        (wrap-program (string-append #$output "/bin/anki")
-                                     `("PYTHONPATH" prefix ,python-path))))) )))
+                                     `("PYTHONPATH" prefix (,local-path))
+                                     `("LD_LIBRARY_PATH" prefix (,(string-append ffmpeg "/lib")))))))
+        )))
    (propagated-inputs
     (list python
+          ffmpeg-6.1.6/patched
           python-hy
           python-pyqt-6
           python-pyqt6-sip
