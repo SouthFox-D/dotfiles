@@ -75,9 +75,14 @@ export EDITOR="emacsclient -nw -c"
 
 if [[ -z "$GUIX_PROFILE" ]]; then
     export PATH="$HOME/.local/bin:$PATH"
+    export PATH="/usr/bin:$PATH"
     export GUIX_PROFILE="$HOME/.guix-home/profile"
    {%(if pi-machine? "export PATH=\"$GUIX_PROFILE/bin:$PATH\"" "")%}
    unset GUIX_PROFILE
+fi
+
+if [[ -n "$GUIX_ENVIRONMENT" ]]; then
+    export PATH="$GUIX_ENVIRONMENT/bin:$PATH"
 fi
 
 [ -n "$SSH_CLIENT" ] && [ -n "$GUIX_ENVIRONMENT" ] && source "$GUIX_ENVIRONMENT/etc/profile"
@@ -85,7 +90,6 @@ fi
 export GUIX_HOME="$HOME/.guix-home/profile"
 export GUIX_LOCPATH="$HOME/.guix-profile/lib/locale"
 export ZSH_CUSTOM="$GUIX_HOME/share/zsh"
-export PATH="/usr/bin:$PATH"
 
 .reload() {
     autoload compinit && compinit
