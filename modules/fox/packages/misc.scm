@@ -19,10 +19,10 @@
             (method git-fetch)
             (uri (git-reference
                   (url "https://github.com/ohmyzsh/ohmyzsh.git")
-                  (commit "fe11a3ae236a43d0a339121ed2202d07e78d3d08")))
+                  (commit "51e98fadc9d09b0504ce6964e4008c53e9ac1cbb")))
             (sha256
              (base32
-              "0jps6ahnb6pq3dg088h7bgxz3v5b88sd74gqzc3wdxzba4gvcg4f"))))
+              "0a8ylh9bv2glngyd0gclwpvrm53hd4zk3h9g5ay1mp26l4x1957l"))))
    (build-system copy-build-system)
    (synopsis "framework for managing your zsh configuration")
    (description "🙃A delightful community-driven (with 2,400+ contributors)
