@@ -14,20 +14,10 @@
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages protobuf)
   #:use-module (gnu packages qt)
-  #:use-module (gnu packages video)
   #:use-module (gnu packages nss)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system python)
   )
-
-(define-public ffmpeg-6.1.6/patched
-  (package
-    (inherit ffmpeg-6.1.6)
-    (source
-     (origin
-       (inherit (package-source ffmpeg-6.1.6))
-       (patches (search-patches
-                 "ffmpeg-add-av_stream_get_first_dts-for-chromium.patch"))))))
 
 (define-public anki-bin
   (package
@@ -75,16 +65,12 @@
                    (lambda* (#:key inputs outputs #:allow-other-keys)
                      (let* ((py-ver #$(substring (package-version python) 0 4))
                             (packages-path (string-append #$output "/lib/python" py-ver "/site-packages"))
-                            (local-path (string-append #$output packages-path))
-                            (qtwebengine (assoc-ref inputs "qtwebengine"))
-                            (ffmpeg (assoc-ref inputs "ffmpeg")))
+                            (local-path (string-append #$output packages-path)))
                        (wrap-program (string-append #$output "/bin/anki")
-                                     `("PYTHONPATH" prefix (,local-path))
-                                     `("LD_LIBRARY_PATH" prefix (,(string-append ffmpeg "/lib")))))))
+                                     `("PYTHONPATH" prefix (,local-path))))))
         )))
    (propagated-inputs
     (list python
-          ffmpeg-6.1.6/patched
           python-hy
           python-pyqt-6
           python-pyqt6-sip
