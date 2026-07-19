@@ -7,7 +7,7 @@
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages glib)
-  #:use-module (gnu packages wm)
+  #:use-module (gnu packages window-management)
   #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu))
 
