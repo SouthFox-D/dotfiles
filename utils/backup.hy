@@ -65,7 +65,13 @@
   (os.chdir "/var/lib/maddy")
   (run-cmd ["sqlite3" "imapsql.db" ".backup 'backup.sqlite'"])
   (backup-generic "/var/lib/maddy" "mastfox" "maddy-backup")
-  (os.remove "backup.sqlite"))
+  (os.remove "backup.sqlite")
+
+  (os.chdir "/root/foxhole/data")
+  (run-cmd ["sqlite3" "database.db" ".backup 'backup.sqlite'"])
+  (backup-generic "/root/foxhole/data" "mastfox" "foxhole-backup")
+  (os.remove "backup.sqlite")
+  )
 
 (defn backup-pifox []
   (setv (get os.environ "HTTP_PROXY") "http://127.0.0.1:10809")
