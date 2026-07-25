@@ -1,6 +1,6 @@
 services:
   voidauth:
-    image: docker.io/voidauth/voidauth:1.13.0
+    image: docker.io/voidauth/voidauth:1.14.4
     restart: unless-stopped
     ports:
       - "127.0.0.1:18004:3000"
