@@ -342,11 +342,6 @@
                                        "root /var/www/blog;"))))))
                            (nginx-server-configuration
                             (listen '("80"))
-                            (server-name '("aria2.pi.foxnet.internal" "aria2.pi.foxnet.znet"))
-                            (root "/var/www/aria2"))
-                           (default-proxy-service '("aria2-rpc.pi.foxnet.internal" "aria2-rpc.pi.foxnet.znet") "6800")
-                           (nginx-server-configuration
-                            (listen '("80"))
                             (server-name '("anki.southfox.gay"))
                             (root "")
                             (index '())

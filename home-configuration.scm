@@ -82,8 +82,7 @@
                    "mu")
                  '())
              (if pi-machine?
-                 '("aria2"
-                   "webhook"
+                 '("webhook"
                    "podman"
                    "podman-compose")
                  '())
@@ -168,15 +167,6 @@
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  (shepherd-service
-                                  (documentation "Start aria2")
-                                  (provision '(aria2))
-                                  (start #~(make-forkexec-constructor
-                                            (list #$(file-append aria2 "/bin/aria2c")
-                                                  (string-append "--conf-path="
-                                                                 (getenv "HOME") "/.config/aria2/aria2.conf"))))
-                                  (stop #~(make-kill-destructor))
-                                  (auto-start? #t))
-                                 (shepherd-service
                                   (documentation "Start webhook")
                                   (provision '(webhook))
                                   (start #~(make-forkexec-constructor
@@ -200,18 +190,7 @@
                                   (stop #~(make-kill-destructor))
                                   (auto-start? #t))
                                  ))
-                (simple-service 'aria2-config-deploy home-activation-service-type
-                                #~(begin
-                                    (system* "mkdir" "-p" #$(string-append (getenv "HOME") "/.aria2/"))
-                                    (map (lambda (path)
-                                           (system* "touch" path))
-                                         (list #$(string-append (getenv "HOME") "/.aria2/aria2.session")
-                                               #$(string-append (getenv "HOME") "/.aria2/dht.session")
-                                               #$(string-append (getenv "HOME") "/.aria2/dht6.session")))
-                                    (system* "mkdir" "-p" #$(string-append (getenv "HOME") "/.config/aria2/"))
-                                    (system* "cp" "-f"
-                                             #$(local-file "files/aria2/aria2.conf")
-                                             #$(string-append (getenv "HOME") "/.config/aria2/aria2.conf"))))))
+                ))
          '())
      (if (and (not work-machine?)
               pc-group?)
