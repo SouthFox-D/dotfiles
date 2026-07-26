@@ -113,7 +113,7 @@ internet.")
 (define-public v2rayn-bin
   (package
    (name "v2rayn-bin")
-   (version "7.22.3")
+   (version "7.23.4")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -121,7 +121,7 @@ internet.")
                   version "/v2rayN-linux-64.zip"))
             (sha256
              (base32
-              "1is597pai8kk91f9p5inxylw7ln47wkdrj5yiwmrsjvp8kx8np20"))))
+              "17xajnpc2339yysmdnvnablrfghrp5wkab8g51lqmpw42l2c1jyq"))))
    (build-system copy-build-system)
    (arguments
     (list
