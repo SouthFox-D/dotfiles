@@ -6,12 +6,31 @@ services:
       - /tank/continuwuity:/var/lib/continuwuity
       - /tank/continuwuity/media:/var/lib/continuwuity/media
       - /etc/resolv.conf:/etc/resolv.conf:ro
-      #- ./continuwuity.toml:/etc/continuwuity.toml
+      - ./continuwuity.toml:/etc/continuwuity.toml
     environment:
-      CONTINUWUITY_SERVER_NAME: uwu.southfox.me
-      CONTINUWUITY_ALLOW_REGISTRATION: 'false'
-      CONTINUWUITY_DATABASE_PATH: /var/lib/continuwuity
-      CONTINUWUITY_ADDRESS: 0.0.0.0
-      CONDUWUIT_URL_PREVIEW_URL_CONTAINS_ALLOWLIST: '[*]'
+      CONTINUWUITY_CONFIG: "/etc/continuwuity.toml"
     ports:
       - '127.0.0.1:18002:8008'
+  lk-jwt-service:
+    image: ghcr.io/element-hq/lk-jwt-service:latest
+    container_name: lk-jwt-service
+    environment:
+      - LIVEKIT_JWT_BIND=:8081
+      - LIVEKIT_URL=wss://livekit.southfox.me
+      - LIVEKIT_FULL_ACCESS_HOMESERVERS=uwu.southfox.me
+    env_file:
+      - .jwt.env
+    extra_hosts:
+      - "uwu.southfox.me:host-gateway"
+      - "livekit.southfox.me:host-gateway"
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+  livekit:
+    image: docker.io/livekit/livekit-server:latest
+    container_name: livekit
+    command: --config /etc/livekit.yaml
+    restart: unless-stopped
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    network_mode: "host"
