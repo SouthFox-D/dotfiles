@@ -98,10 +98,10 @@
     "Anki's shared backend and web components, and the Qt frontend.")
    (license license:agpl3+)))
 
-(define-public python-bleed
+(define-public python-edge
   (package
    (inherit python-3.12)
-   (name "python-bleed")
+   (name "python-edge")
    (version "3.14.5")
    (source
     (origin
