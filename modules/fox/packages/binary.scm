@@ -511,7 +511,7 @@ between machines, via an Atuin server.")
 (define-public uv-bin
   (package
    (name "uv-bin")
-   (version "0.10.4")
+   (version "0.12.0")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -523,9 +523,9 @@ between machines, via an Atuin server.")
                   "-unknown-linux-musl.tar.gz"))
             (sha256
              (base32 (cond ((target-aarch64?)
-                            "1k900crzir64ifzzar76q8kbhlfc3gndprv1yw517yys6484dz42")
+                            "05babpvjc6g7hk8bpciby76wk98980zwlgffdg3b38l807rbnvwk")
                            ((target-x86-64?)
-                            "15hihyn680cyqgkn19anl2ncbhzyb4kfghc6l1dic2m3rsbz1b8q"))))))
+                            "1136a9cg01nqcdlrn3bj02acg42pmyzrwid7q4dq0kgwrzcajh1k"))))))
    (build-system copy-build-system)
    (arguments
     (list
