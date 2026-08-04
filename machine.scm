@@ -7,6 +7,7 @@
 
 (use-modules (ice-9 ftw)
              (fox machine)
+             (fox services)
              (srfi srfi-13))
 
 (primitive-load "conditions.scm")
@@ -15,6 +16,15 @@
 
 (define current-machine-module-name
   (list 'machines current-machine-name))
+
+(define (home-reconfigure?)
+  (not (string-suffix? "machine.scm" (car (command-line)))))
+
+(when (home-reconfigure?)
+  (module-define! (resolve-module '(fox services)) 'get-env
+                  (lambda (env-key)
+                    (format #t "Skipping secret ~a for home build~%" env-key)
+                    (string-append "<" env-key ">"))))
 
 (resolve-interface current-machine-module-name)
 

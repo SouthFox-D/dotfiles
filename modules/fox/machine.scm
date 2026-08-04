@@ -49,13 +49,16 @@
 (define %repo-root
   (let ((f (current-filename)))
     (if f
-        (let loop ((dir (dirname f)))
-          (if (file-exists? (string-append dir "/machine.scm"))
-              dir
-              (let ((parent (dirname dir)))
-                (if (string=? parent dir)
-                    (getcwd)
-                    (loop parent)))))
+        (let ((this-file (canonicalize-path f)))
+          (let loop ((dir (dirname f)))
+            (let ((candidate (string-append dir "/machine.scm")))
+              (if (and (file-exists? candidate)
+                       (not (string=? (canonicalize-path candidate) this-file)))
+                  dir
+                  (let ((parent (dirname dir)))
+                    (if (string=? parent dir)
+                        (getcwd)
+                        (loop parent)))))))
         (getcwd))))
 
 (define* (fox-file path #:key (recursive? #f))

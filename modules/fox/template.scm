@@ -59,7 +59,9 @@
                (put-string port result-string)))))
 
        (define secret-list '#$@(fox-template-configuration-secret config))
-       (define file-list '#$(fox-template-configuration-template config))
+       (define file-list (list #$@(map (lambda (entry)
+                                         #~(cons #$(car entry) #$(cdr entry)))
+                                       (fox-template-configuration-template config))))
 
        (secret-put secret-list)
        (for-each
