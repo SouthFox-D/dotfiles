@@ -18,6 +18,7 @@
   #:use-module (srfi srfi-1)
   #:export (%arch-profile
             build-arch-drv
+            build-arch-drv-only
             ))
 
 
@@ -54,6 +55,30 @@
     (when (file-exists? (string-append arch-drv-output "/sync"))
       (primitive-load (string-append arch-drv-output "/sync")))
     (primitive-load (string-append arch-drv-output "/activate"))
+    (setenv "GUIX_NEW_ARCH" #f)
+    (switch-symlinks generation arch-drv-output)
+    (switch-symlinks %arch-profile generation)))
+
+(define (build-arch-drv-only arch-services)
+  "Like build-arch-drv but skip sync/activate (build + symlink switch only)."
+  (let* ((arch-drv-raw
+          (with-store
+           %store
+           (run-with-store
+            %store
+            (service-value
+             (fold-services
+              (instantiate-missing-services
+               (append %base-arch-services arch-services))
+              #:target-type arch-service-type)))))
+         (arch-drv (with-store %store (build-derivations %store (list arch-drv-raw))))
+         (arch-drv-output (derivation->output-path arch-drv-raw))
+         (number (generation-number %arch-profile))
+         (generation (generation-file-name
+                      %arch-profile (+ 1 number))))
+    (pk generation)
+    (setenv "GUIX_NEW_ARCH" arch-drv-output)
+    ;; 跳过 sync 和 activate
     (setenv "GUIX_NEW_ARCH" #f)
     (switch-symlinks generation arch-drv-output)
     (switch-symlinks %arch-profile generation)))

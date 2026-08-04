@@ -8,6 +8,7 @@
   #:use-module (guix records)
   #:use-module (gnu services)
   #:use-module (srfi srfi-1)
+  #:use-module (fox machine)
   #:export (fox-template-deploy-service-type
             fox-template-configuration))
 
@@ -63,7 +64,7 @@
        (secret-put secret-list)
        (for-each
         (lambda (f)
-          (template-put (car f) (cadr f)))
+          (template-put (cdr f) (car f)))
         file-list))))
 
 (define fox-template-deploy-service-type
@@ -76,8 +77,7 @@
                         arch-files-service-type
                         (lambda (_)
                           (list `("usr/bin/cf-ky"
-                                  ;; TODO Is there a better way?
-                                  ,(local-file  "../../utils/cf-kv.hy" #:recursive? #t)))))))
+                                  ,(fox-file  "utils/cf-kv.hy" #:recursive? #t)))))))
                 (compose concatenate)
                 (extend (lambda (config extra-configs)
                           (fox-template-configuration
