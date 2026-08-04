@@ -21,7 +21,8 @@
     (run-cmd f"guix pull {guix-substitute} -v 4 && systemctl restart guix-daemon.service")
     (run-cmd f"guix pull {guix-substitute} -v 4" sudo-user)
     (run-cmd f"guix repl -L {guix-workdir}/modules {guix-workdir}/arch.scm")
-    (run-cmd f"cd {guix-workdir} && guix home reconfigure home-configuration.scm -L modules {guix-substitute} -v 4" sudo-user)
+
+    (run-cmd f"cd {guix-workdir} && guix repl utils/machine.scm home reconfigure machine.scm -- {guix-substitute} --verbosity=4" sudo-user)
     (when need-reload-hyprland?
       (run-cmd f"hyprctl reload -i 0" sudo-user))
     (when need-upgrade-doomemacs?
