@@ -18,7 +18,6 @@
   #:use-module (fox packages wow-addons)
   #:use-module (fox packages python-zyx)
   #:export (base-home base desktop desktop-pc desktop-otd desktop-mail server-backup
-            %arch-base-packages %arch-de-things %arch-misc
             renew-cert-job backup-job otd-files-service infra-backup-services))
 
 (primitive-load "conditions.scm")
@@ -164,7 +163,6 @@
                                                     "KERNEL==\"uinput\", GROUP=\"uinput\", MODE=\"0660\", OPTIONS+=\"static_node=uinput\""))))))))
 
 (define-base-machine desktop-otd
-  (extends base)
   (home
     (packages '("opentabletdriver-bin" "mu"))
     (services (list (simple-service 'otd-shepherd home-shepherd-service-type
@@ -183,7 +181,6 @@
     (services (list (otd-files-service)))))
 
 (define-base-machine desktop-mail
-  (extends base)
   (home
     (services (list (simple-service 'my-timer home-shepherd-service-type
                                     (list (shepherd-timer
