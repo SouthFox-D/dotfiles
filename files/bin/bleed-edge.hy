@@ -20,7 +20,7 @@
     (run-cmd "pacman -Syu --noconfirm")
     (run-cmd f"guix pull {guix-substitute} -v 4 && systemctl restart guix-daemon.service")
     (run-cmd f"guix pull {guix-substitute} -v 4" sudo-user)
-    (run-cmd f"guix repl utils/machine.scm system reconfigure machine.scm")
+    (run-cmd f"cd {guix-workdir} && guix repl utils/machine.scm system reconfigure machine.scm")
 
     (run-cmd f"cd {guix-workdir} && guix repl utils/machine.scm home reconfigure machine.scm -- {guix-substitute} --verbosity=4" sudo-user)
     (when need-reload-hyprland?
