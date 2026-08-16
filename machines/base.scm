@@ -23,7 +23,7 @@
 (primitive-load "conditions.scm")
 
 (define %arch-base-packages
-  (list "base" "linux" "lvm2" "openssh" "reflector" "vi" "vim" "nss" "grub" "efibootmgr"
+  (list "base" "linux" "lvm2" "openssh" "reflector" "vim" "nss" "grub" "efibootmgr"
         "git" "wget" "which" "sudo" "hyfetch" "htop" "tmux" "mosh" "fuse2" "iftop"
         "tar" "unzip" "hy" "python-requests" "ripgrep" "dust"))
 
