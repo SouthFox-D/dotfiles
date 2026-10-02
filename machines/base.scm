@@ -115,7 +115,7 @@
 (define-base-machine desktop-pc
   (extends desktop)
   (home
-    (packages '("anki-bin" "nyxt-bin" "v2rayn-bin" "yay-bin"
+    (packages '("anki-bin" "nyxt-bin" "v2rayn-bin" "yay-bin" "sing-box-bin"
                 "rimerc-zrm" "haunt" "python-brotab"))
     (files `((".config/hypr/hyprland.lua" ,(fennel-compile (eval-file "files/hypr/hyprland.fnl")))
              (".config/hypr/hyprlock.conf" ,(eval-file "files/hypr/hyprlock.conf"))
