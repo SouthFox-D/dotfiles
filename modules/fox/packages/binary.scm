@@ -195,7 +195,7 @@ and extensible in Common Lisp.")
 (define-public sing-box-bin
   (package
     (name "sing-box-bin")
-    (version "1.12.22")
+    (version "1.14.2")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -208,9 +208,9 @@ and extensible in Common Lisp.")
                           (else "")) ".tar.gz"))
               (sha256
                (base32 (cond ((target-aarch64?)
-                              "14p9g8wwqjcazaqlrjnly1m9qlc8kj03vh65iy3891a8wr1w3acm")
+                              "0zsagsxjm5wbxs8cl24kgjmxwazb4zjiqx3n6mjwccd1pnqiyfml")
                              ((target-x86-64?)
-                              "17syw8ajlg2ip6c4bif1ilfrjv535bpzndrpys77sjh6f4dhm9sh")
+                              "1im0v1yximgb8648d9v0mnm400qx2d6iyhgfh9r47lbpfi6li156")
                              (else ""))))))
     (build-system copy-build-system)
     (arguments (list #:install-plan #~'(("sing-box" "bin/"))))
