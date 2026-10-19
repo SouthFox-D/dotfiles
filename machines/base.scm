@@ -30,7 +30,7 @@
 (define %arch-de-things
   (list "hyprland" "hyprlock" "hyprpaper" "waybar" "libnotify" "dunst" "kitty" "cliphist"
         "grim" "slurp" "brightnessctl" "noto-fonts-cjk" "ttf-nerd-fonts-symbols"
-        "ttf-nerd-fonts-symbols-mono" "otf-libertinus"))
+        "ttf-nerd-fonts-symbols-mono" "otf-libertinus" "ttc-iosevka-etoile" "ttc-iosevka-ss17"))
 
 (define %arch-misc
   (list "firefox" "mpv" "sdcv" "offlineimap" "fd" "poppler" "ffmpegthumbnailer"
