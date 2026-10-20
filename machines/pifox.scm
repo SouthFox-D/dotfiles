@@ -235,6 +235,8 @@
                                      (shepherd-service
                                       (documentation "Start sing-box daemon")
                                       (provision '(sing-box))
+                                      (respawn-limit ''(20 . 180))
+                                      (respawn-delay 10)
                                       (start #~(make-forkexec-constructor
                                                 (list #$(file-append sing-box-bin "/bin/sing-box")
                                                       "run" "-C" "/etc/sing-box/conf")))
