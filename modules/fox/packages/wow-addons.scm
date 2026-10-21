@@ -11,7 +11,7 @@
 (define-public consoleport
   (package
    (name "ConsolePort")
-   (version "3.3.10")
+   (version "3.3.11")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -19,7 +19,7 @@
                   version "/ConsolePort-" version ".zip"))
             (sha256
              (base32
-              "0jagpf6nbrjdwdcxs842rjrmv9n7jvf0mvvr3mpmnl5pncks6xb1"))))
+              "0wfqg71cbi1ww2iccq5jywcas7gdx8jwdxjha52pyrs76i1d13wj"))))
    (build-system copy-build-system)
    (arguments
     (list
@@ -39,7 +39,7 @@ the game on a controller - without inconvenience.")
 
 (define-public immersion
   (package
-   (name "Immersion")
+   (name "Iggmmersion")
    (version "1.4.61")
    (source (origin
             (method url-fetch)
