@@ -6,7 +6,10 @@
   #:use-module (gnu packages golang)
   #:use-module (gnu packages golang-build)
   #:use-module (guix git-download)
+  #:use-module (guix download)
+  #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu)
+  #:use-module (guix utils)
   #:use-module (guix build-system go))
 
 (define-public zerotier
@@ -74,53 +77,46 @@ advanced enterprise SDN features like fine grained access control rules for
 network micro-segmentation and security monitoring.")
    (license (nonfree "https://mariadb.com/bsl11/"))))
 
-(define-public cloudflared
+(define-public cloudflared-bin
   (package
-    (name "cloudflared")
-    (version "2026.3.0")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/cloudflare/cloudflared")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              ;; TODO: Unbundle vendored dependencies.
-              ;; (modules '((guix build utils)))
-              ;; (snippet '(delete-file-recursively "vendor"))
-              (sha256
-               (base32
-                "1j71qzxg50kn2hnxrfgny9n6clm45sg9pz1y96z50w48jxjvlrx0"))))
-    (build-system go-build-system)
-    (arguments
-     (list #:go go-1.26
-           #:install-source? #f
-           #:import-path "github.com/cloudflare/cloudflared/cmd/cloudflared"
-           #:unpack-path "github.com/cloudflare/cloudflared"
-           #:build-flags
-           #~(list (string-append
-                    "-ldflags="
-                    " -X main.Version=" #$(package-version this-package)
-                    " -X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=Guix"))
-           #:phases
-           #~(modify-phases %standard-phases
-               (add-before 'build 'disable-cgo
-                 (lambda _
-                   (setenv "CGO_ENABLED" "0")))
-               (add-after 'install 'install-documentation
-                 (lambda _
-                   (let ((src "src/github.com/cloudflare/cloudflared/cloudflared_man_template")
-                         (dst (string-append #$output "/share/man/man1/cloudflared.1")))
-                     (substitute* src
-                       (("\\$\\{VERSION\\}") #$(package-version this-package)))
-                     (mkdir-p (dirname dst))
-                     (copy-file src dst)))))))
-    (home-page "https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/")
-    (synopsis "Cloudflare Tunnel client")
-    (description
-     "This package provides the command-line client for Cloudflare Tunnel, a
+   (name "cloudflared-bin")
+   (version "2026.10.5")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append
+                  "https://github.com/cloudflare/cloudflared/releases/download/"
+                  version "/cloudflared-linux-"
+                  (cond ((target-aarch64?)
+                         "arm64")
+                        ((target-x86-64?)
+                         "amd64")
+                        (else ""))))
+            (sha256
+             (base32 (cond ((target-aarch64?)
+                            "0z9vj9anmspb5sc6miizs96rki9wiji0kr4myiyai7g0cxdd1q3j")
+                           ((target-x86-64?)
+                            "1632w6j79fgp0bcl6yl47wf70invn639lxpyah2mk7pxhkq0rg71")
+                           (else ""))))))
+   (build-system copy-build-system)
+   (arguments
+    '(#:phases
+      (modify-phases
+       %standard-phases
+       (replace 'install
+        (lambda* (#:key outputs #:allow-other-keys)
+          (let* ((out (assoc-ref outputs "out"))
+                 (bin (string-append out "/bin"))
+                 (src (car (find-files "." "cloudflared-linux-.*"))))
+            (mkdir-p bin)
+            (copy-file src (string-append bin "/cloudflared"))
+            (chmod (string-append bin "/cloudflared") #o555)))))))
+   (home-page "https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/")
+   (synopsis "Cloudflare Tunnel client")
+   (description
+    "This package provides the command-line client for Cloudflare Tunnel, a
 tunneling daemon that proxies traffic from the Cloudflare network to your
 origins.  This daemon sits between Cloudflare network and your origin (e.g. a
 webserver).  Cloudflare attracts client requests and sends them to you via
 this daemon, without requiring you to poke holes on your firewall --- your
 origin can remain as closed as possible.")
-    (license license:asl2.0)))
+   (license license:asl2.0)))
