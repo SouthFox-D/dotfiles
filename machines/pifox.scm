@@ -257,7 +257,7 @@
                                       (respawn-limit ''(5 . 60))
                                       (respawn-delay 10)
                                       (start #~(make-forkexec-constructor
-                                                (list #$(file-append cloudflared "/bin/cloudflared")
+                                                (list #$(file-append cloudflared-bin "/bin/cloudflared")
                                                       "tunnel" "run"
                                                       "--protocol" "http2"
                                                       "--token" #$(get-env "CLOUDFLARED_TUNNEL_TOKEN"))))
