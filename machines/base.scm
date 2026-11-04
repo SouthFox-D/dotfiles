@@ -84,7 +84,7 @@
 (define-base-machine base-home
   (home
     (packages '("atuin-bin" "fennel" "fzf" "glibc-locales" "zellij-bin"
-                "guile-next" "guile-hoot" "guile-goblins"
+                "guile-next" "guile-hoot" "guile-goblins" "qlot"
                 "zsh" "zsh-completions" "zsh-autosuggestions" "zsh-syntax-highlighting"))
     (services (list (service oh-my-zsh-service-type)
                     (service home-zsh-service-type
