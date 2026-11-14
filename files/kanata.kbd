@@ -1,0 +1,43 @@
+(defcfg
+  process-unmapped-keys yes
+  linux-continue-if-no-devs-found yes
+)
+
+(defsrc
+  esc  caps
+  a    s    d    f
+  g    h
+  j    k    l    ;
+  rsft
+)
+
+(defalias
+  met_a (tap-hold-release 200 200 a lmet)
+  alt_s (tap-hold-release 200 200 s lalt)
+  ctl_d (tap-hold-release 200 200 d lctl)
+  sft_f (tap-hold-release 200 200 f lsft)
+
+  sft_j (tap-hold-release 200 200 j rsft)
+  ctl_k (tap-hold-release 200 200 k rctl)
+  alt_l (tap-hold-release 200 200 l lalt)
+  met_semicolon (tap-hold-release 200 200 ; rmet)
+
+  cap_arrow (tap-hold-release 200 200 esc (layer-toggle arrow))
+  rsft_bspc (tap-hold-release 200 200 bspc rsft)
+)
+
+(deflayer homerowmods
+  caps     @cap_arrow
+  @met_a   @alt_s      @ctl_d   @sft_f
+  g        h
+  @sft_j   @ctl_k      @alt_l   @met_semicolon
+  @rsft_bspc
+)
+
+(deflayer arrow
+  _      _
+  _      _           _        _
+  _      left
+  down   up          right    _
+  _
+)

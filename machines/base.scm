@@ -116,7 +116,7 @@
   (extends desktop)
   (home
     (packages '("anki-bin" "nyxt-bin" "v2rayn-bin" "yay-bin" "sing-box-bin"
-                "rimerc-zrm" "haunt" "python-brotab"))
+                "kanata-bin" "rimerc-zrm" "haunt" "python-brotab"))
     (files `((".config/hypr/hyprland.lua" ,(fennel-compile (eval-file "files/hypr/hyprland.fnl")))
              (".config/hypr/hyprlock.conf" ,(eval-file "files/hypr/hyprlock.conf"))
              (".config/hypr/hyprpaper.conf" ,(fox-file "files/hypr/hyprpaper.conf"))
@@ -134,7 +134,7 @@
              (".local/share/Anki2/addons21/my_tts/tts.hy" ,(fox-file "files/anki/tts.hy"))
              (".config/waybar/config.jsonc" ,(fox-file "files/waybar/config.jsonc"))
              (".config/waybar/style.css" ,(fox-file "files/waybar/style.css"))
-             (".config/kmonad/config.kbd" ,(eval-file "files/kmonad.kbd"))
+             (".config/kanata/config.kbd" ,(fox-file "files/kanata.kbd"))
              (".mozilla/native-messaging-hosts/brotab_mediator.json" ,(eval-file "files/brotab_mediator.json"))))
     (services (list (simple-service 'rime-config-deploy home-activation-service-type
                                     #~(begin
@@ -143,7 +143,6 @@
                                                  #$(string-append (getenv "HOME") "/.guix-home/profile/share/fctix5/rime")
                                                  #$(string-append (getenv "HOME") "/.local/share/fcitx5/")))))))
   (foreign
-    (packages '("kmonad"))
     (services (list (simple-service 'uinput-group-setup arch-sync-service-type
                                     #~(begin
                                         (define (group-exists? group)
