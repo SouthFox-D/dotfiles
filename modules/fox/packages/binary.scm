@@ -560,3 +560,31 @@ tools.")
 Its main goal is to leverage Clojure in places where you would be using bash otherwise.")
    (home-page "https://babashka.org/")
    (license license:epl1.0)))
+
+(define-public kanata-bin
+  (package
+   (name "kanata-bin")
+   (version "1.12.0")
+   (source (origin
+            (method url-fetch)
+            (uri (string-append "https://github.com/jtroo/kanata/releases/download/v"
+                                version "/linux-binaries-x64.zip" ))
+            (sha256
+             (base32 "0djgfp4z448xpjckj02h2yvkzy746zfal6q6g53cbmy5cwaxkv8b"))))
+   (build-system copy-build-system)
+   (supported-systems '("x86_64-linux"))
+   (arguments
+    (list #:install-plan
+          #~'(("kanata_linux_x64" "bin/kanata"))
+          #:phases
+          #~(modify-phases %standard-phases
+                           (delete 'validate-runpath))))
+   (native-inputs (list unzip))
+   (synopsis "Multi-layer keyboard customization")
+   (description
+    "Kanata is a keyboard re-mapper.  It supports multiple layers of key,
+  and advanced key behavior customization, such as tap-hold, macros and
+  Unicode.")
+   (home-page "https://github.com/jtroo/kanata")
+   (properties '((upstream-name . "kanata")))
+   (license license:lgpl3)))
