@@ -4,7 +4,7 @@ networks:
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:17.0.1
+    image: codeberg.org/forgejo/forgejo:17.0.2
     container_name: forgejo
     environment:
       - USER_UID=1000
@@ -21,7 +21,7 @@ services:
     extra_hosts:
       - "auth.southfox.me:host-gateway"
   runner:
-    image: code.forgejo.org/forgejo/runner:13.2.0
+    image: code.forgejo.org/forgejo/runner:13.2.1
     restart: always
     user: root
     environment:
