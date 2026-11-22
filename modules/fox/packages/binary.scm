@@ -382,7 +382,7 @@ implements auxiliary protocols that are mandatory to keep email reasonably secur
 (define-public restic-bin
   (package
    (name "restic-bin")
-   (version "0.18.1")
+   (version "0.20.0")
    (source
     (origin
      (method url-fetch)
@@ -395,8 +395,8 @@ implements auxiliary protocols that are mandatory to keep email reasonably secur
                          ".bz2"))
      (sha256
       (base32 (cond
-               ((target-x86-64?) "0g9n3z28p4mss4z7hd8prwcjrwcavl65gq97lbdil5b7kpqkh238")
-               ((target-aarch64?) "0idx0v0272g16k7jlvc2wlvjq19l32rs6n60x6al0xiqvvfkzxc7"))))))
+               ((target-x86-64?) "1xq744vyksc7k2fiwyd1sr2mx2xxz4dy0ldh0d3a4x2hi2krzk8c")
+               ((target-aarch64?) "1vrq97a1i9nxgwggrngr6kfd783p7v9jl7d0a9cwpg1rsbgdm20i"))))))
    (build-system copy-build-system)
    (arguments
     `(#:phases
