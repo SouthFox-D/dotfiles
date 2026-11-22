@@ -11,7 +11,7 @@
 (define-public consoleport
   (package
    (name "ConsolePort")
-   (version "3.3.11")
+   (version "3.3.15")
    (source (origin
             (method url-fetch)
             (uri (string-append
@@ -19,7 +19,7 @@
                   version "/ConsolePort-" version ".zip"))
             (sha256
              (base32
-              "0wfqg71cbi1ww2iccq5jywcas7gdx8jwdxjha52pyrs76i1d13wj"))))
+              "0q0yjqgj62dkznbz34a4p2flrk57nyf0igx0pqkalvz54srjngap"))))
    (build-system copy-build-system)
    (arguments
     (list
