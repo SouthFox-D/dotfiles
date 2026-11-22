@@ -13,8 +13,10 @@
 
 (define-machine deck
   (home
-    (files `(("BN/World of Warcraft/_retail_/Interface/AddOns"
-              ,(directory-union "AddOns" (list consoleport immersion))))))
+   (files `(("BN/World of Warcraft/_forever_/Interface/AddOns"
+             ,(directory-union "AddOns" (list consoleport immersion)))
+            ("BN/World of Warcraft/_retail_/Interface/AddOns"
+             ,(directory-union "AddOns" (list consoleport immersion))))))
   (foreign
     (packages '())
     (services (list (simple-service 'deck-shepherd arch-shepherd-service-type
