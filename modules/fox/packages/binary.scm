@@ -226,15 +226,15 @@ create network proxy servers, clients and transparent proxies.")
 (define-public opentabletdriver-bin
   (package
    (name "opentabletdriver-bin")
-   (version "0.6.6.2")
+   (version "0.6.8.1")
    (source (origin
             (method url-fetch)
             (uri (string-append
                   "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v"
-                  version "/opentabletdriver-" version "-x64.tar.gz"))
+                  version "/opentabletdriver-" version "_linux-x64_binary.tar.gz"))
             (sha256
              (base32
-              "0kp3yhrr959rkw1l4pi5ysw014kd7dnrs78g189hp47mja6vqi59"))))
+              "1mg1pxxfw2hs2bff2dqhrnaj8b1ij5iz7y062ww9gavi43z2jydi"))))
    (build-system copy-build-system)
    (arguments
     (list
