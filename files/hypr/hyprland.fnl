@@ -114,7 +114,7 @@
            :touchpad {
              :natural_scroll true}
            :touchdevice {
-             :transform {%(if den-machine? "3" "-1")%}
+             :transform {%(if den-machine? "3" "0")%}
              }}})
 (hl.gesture {:fingers 3
              :direction "horizontal"
