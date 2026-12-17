@@ -13,8 +13,10 @@
   #:use-module (gnu home services shepherd)
   #:use-module (gnu packages)
   #:use-module (guix gexp)
+  #:use-module (guix packages)
   #:use-module (fox packages misc)
   #:use-module (fox packages binary)
+  #:use-module (fox packages window-management)
   #:use-module (fox packages wow-addons)
   #:use-module (fox packages python-zyx)
   #:export (base-home base desktop desktop-pc desktop-otd desktop-mail server-backup
@@ -116,7 +118,7 @@
   (extends desktop)
   (home
     (packages '("anki-bin" "nyxt-bin" "v2rayn-bin" "yay-bin" "sing-box-bin"
-                "kanata-bin" "rimerc-zrm" "haunt" "python-brotab"))
+                "kanata-bin" "rimerc-zrm" "haunt" "python-brotab" "emacs-ewm"))
     (files `((".config/hypr/hyprland.lua" ,(fennel-compile (eval-file "files/hypr/hyprland.fnl")))
              (".config/hypr/hyprlock.conf" ,(eval-file "files/hypr/hyprlock.conf"))
              (".config/hypr/hyprpaper.conf" ,(fox-file "files/hypr/hyprpaper.conf"))
@@ -143,7 +145,24 @@
                                                  #$(string-append (getenv "HOME") "/.guix-home/profile/share/fctix5/rime")
                                                  #$(string-append (getenv "HOME") "/.local/share/fcitx5/")))))))
   (foreign
-    (services (list (simple-service 'uinput-group-setup arch-sync-service-type
+    (services (list (simple-service
+                     'ewm-session arch-files-service-type
+                     (list
+                      `("usr/local/share/wayland-sessions/ewm.desktop"
+                        ,(mixed-text-file
+                          "ewm.desktop"
+                          "[Desktop Entry]\n"
+                          "Name=Emacs Wayland Manager\n"
+                          "Comment=Emacs Wayland Manager\n"
+                          "Exec=env EWM_MODULE_PATH="
+                          emacs-ewm "/lib/libewm_core.so"
+                          " /usr/bin/emacs -L "
+                          emacs-ewm "/share/emacs/site-lisp/ewm-"
+                          (package-version emacs-ewm)
+                          " --fg-daemon -l ewm -f ewm-start-module\n"
+                          "Type=Application\n"
+                          "DesktopNames=ewm\n"))))
+                    (simple-service 'uinput-group-setup arch-sync-service-type
                                     #~(begin
                                         (define (group-exists? group)
                                           (catch 'system-error
