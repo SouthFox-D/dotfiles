@@ -26,14 +26,13 @@
 (define-public emacs-ewm
   (package
     (name "emacs-ewm")
-    (properties '((commit . "594222884ea19577a842003aa4536413a7eaabe6")))
-    (version (git-version "0.1.0" "1" (assoc-ref properties 'commit)))
+    (version "v26.12")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://codeberg.org/ezemtsov/ewm")
-              (commit (assoc-ref properties 'commit))))
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
         (base32 "0hwyn14wk7z1bzcfpqnmkls423gmhg55b0zbjsdrx9zsa2c8rsd6"))))
