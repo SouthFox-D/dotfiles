@@ -68,6 +68,25 @@
                             (local-path (string-append #$output packages-path)))
                        (wrap-program (string-append #$output "/bin/anki")
                                      `("PYTHONPATH" prefix (,local-path))))))
+        (add-after 'install-fixes 'install-desktop-file
+                   (lambda* (#:key outputs #:allow-other-keys)
+                     (let* ((out (assoc-ref outputs "out"))
+                            (apps (string-append out "/share/applications"))
+                            (desktop-file (string-append apps "/anki.desktop")))
+                       (mkdir-p apps)
+                       (with-output-to-file desktop-file
+                         (lambda ()
+                           (display
+                            (string-join
+                             (list "[Desktop Entry]"
+                                   "Name=Anki"
+                                   "Comment=Spaced repetition program"
+                                   (string-append "Exec=" out "/bin/anki")
+                                   "Terminal=false"
+                                   "Type=Application"
+                                   "Icon=anki"
+                                   "Categories=Education;Languages;Qt;")
+                             "\n")))))))
         )))
    (propagated-inputs
     (list python
